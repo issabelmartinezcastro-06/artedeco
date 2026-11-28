@@ -13,6 +13,8 @@ import { servicios } from "@/content/servicios";
 import { trabajos } from "@/content/trabajos";
 import { esquemaNegocio, esquemaWeb } from "@/lib/datos-estructurados";
 import juanraTrabajando from "@/assets/equipo/juanra-trabajando.jpg";
+// Foto de banco de imágenes (Unsplash, Sandie Clarke, licencia Unsplash: uso comercial gratuito)
+import brocha from "@/assets/hero/brocha-pintura-fondo-oscuro.jpg";
 
 export const metadata = {
   // En la portada el título es absoluto (no usa la plantilla "%s | CROMA")
@@ -55,6 +57,7 @@ const pasos = [
 const destacados = ["muralSkyline", "salonPapelFloral", "fachadaEdificio", "rayasGrises", "mesaComedorLacada"];
 
 export default function Inicio() {
+  // Imagen para Google: un trabajo real, no la foto de banco de imágenes
   const fotoHero = trabajos.papelHojasDoradas;
   const mosaico = destacados.map((c) => ({ clave: c, ...trabajos[c] }));
 
@@ -63,57 +66,103 @@ export default function Inicio() {
       <JsonLd datos={[esquemaNegocio({ imagen: fotoHero.imagen.src }), esquemaWeb()]} />
 
       {/* PORTADA */}
-      <Parallax className="relative overflow-hidden bg-white">
-        <div className="contenedor grid items-center gap-10 pt-8 pb-14 md:pt-14 md:pb-24 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
-            <p className="antetitulo entrada">El Ejido · Toda la provincia de Almería</p>
-            <h1
-              className="entrada mt-6 text-[2.75rem] leading-[1.02] text-marino-900 sm:text-6xl lg:text-[4.4rem]"
-              style={{ "--retraso": "0.08s" }}
-            >
-              Pintura, decoración y acabados <em className="text-dorado-oscuro">profesionales</em> en El Ejido
+      <Parallax className="sobre-oscuro relative isolate overflow-hidden bg-marino-950 text-white">
+        {/* Foto: a la derecha en escritorio, de fondo en móvil */}
+        <div className="absolute inset-0 -z-10 lg:left-[46%]">
+          <div className="revelar-pincelada relative h-full w-full overflow-hidden">
+            <div data-parallax className="absolute -inset-y-[10%] inset-x-0">
+              <Image
+                src={brocha}
+                alt="Brocha profesional cargada de pintura sobre una pared en tono oscuro"
+                fill
+                preload
+                placeholder="blur"
+                sizes="(min-width: 1024px) 54vw, 100vw"
+                className="object-cover object-[50%_35%]"
+              />
+            </div>
+          </div>
+          {/* Fundidos para que el texto se lea y la foto se integre con el azul marino */}
+          {/* Orden: primero el tono azul, después el oscurecido y, encima de todo, el fundido con el fondo */}
+          <div aria-hidden="true" className="absolute inset-0 bg-marino-800/30 mix-blend-color" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-marino-950 via-marino-950/10 to-marino-950/50" />
+          <div aria-hidden="true" className="absolute inset-0 bg-marino-950/70 lg:hidden" />
+          <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-2/3 bg-gradient-to-r from-marino-950 via-marino-950/70 to-transparent lg:block" />
+        </div>
+
+        <div className="contenedor relative flex min-h-[calc(100svh-4rem)] flex-col justify-center py-20 md:min-h-[calc(100svh-5rem)] lg:py-28">
+          <div data-hero-texto className="max-w-2xl">
+            {/* H1 visible con lo que se busca en Google; la frase grande es un titular de diseño */}
+            <h1 className="antetitulo entrada font-sans" style={{ "--retraso": "0.3s" }}>
+              Pintores en El Ejido · Provincia de Almería
             </h1>
-            <p
-              className="entrada mt-6 max-w-xl text-base leading-relaxed text-pizarra md:text-lg"
-              style={{ "--retraso": "0.16s" }}
-            >
-              Pintamos y renovamos viviendas, fachadas y locales. Con base en El Ejido, trabajamos en toda la
-              provincia de Almería sin límite de desplazamiento: paredes lisas, papel pintado, efectos
-              decorativos, madera e impermeabilización.
+            <p className="mt-7 font-heading text-[3.1rem] leading-[0.98] tracking-tight text-balance sm:text-7xl lg:text-[5.6rem]">
+              <span className="linea-titulo"><span style={{ "--retraso": "0.15s" }}>El arte de</span></span>
+              <span className="linea-titulo"><span style={{ "--retraso": "0.27s" }}>un acabado</span></span>
+              <span className="linea-titulo">
+                <span style={{ "--retraso": "0.39s" }} className="relative">
+                  <em className="text-dorado-claro">perfecto</em>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 300 24"
+                    preserveAspectRatio="none"
+                    className="absolute -bottom-1 left-0 h-[0.22em] w-full text-dorado"
+                  >
+                    <path
+                      d="M2 16 C 60 6, 120 4, 180 10 S 270 18, 298 8"
+                      pathLength="1"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                      className="trazo-dorado"
+                    />
+                  </svg>
+                </span>
+              </span>
             </p>
-            <div className="entrada mt-9" style={{ "--retraso": "0.24s" }}>
-              <BotonesContacto />
+            <p
+              className="entrada mt-8 max-w-lg text-base leading-relaxed text-white/75 md:text-lg"
+              style={{ "--retraso": "0.6s" }}
+            >
+              Pintura, decoración y acabados profesionales en El Ejido y toda la provincia de Almería, sin límite
+              de desplazamiento.
+            </p>
+            <div className="entrada mt-10" style={{ "--retraso": "0.72s" }}>
+              <BotonesContacto tono="oscuro" />
               <Link
                 href="/trabajos"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-marino-900 underline decoration-dorado underline-offset-[6px] hover:decoration-2"
+                className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-white/85 hover:text-white"
               >
-                Ver trabajos realizados
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <span className="underline decoration-dorado underline-offset-[6px] group-hover:decoration-2">
+                  Ver trabajos realizados
+                </span>
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          <div className="relative lg:col-span-6">
-            <div className="relative aspect-[4/5] overflow-hidden bg-niebla sm:aspect-[4/3] lg:aspect-[4/5]">
-              <div data-parallax className="absolute -inset-y-[8%] inset-x-0">
-                <Image
-                  src={fotoHero.imagen}
-                  alt={fotoHero.alt}
-                  fill
-                  preload
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="entrada-imagen object-cover"
-                />
-              </div>
-            </div>
-            <div
-              aria-hidden="true"
-              className="entrada-linea absolute -bottom-4 left-6 h-px w-2/3 bg-dorado md:-bottom-6"
-            />
-            <p className="absolute right-0 -bottom-10 text-xs tracking-wide text-pizarra md:-bottom-12">
-              {fotoHero.titulo}. Trabajo real de nuestro equipo.
-            </p>
+          {/* Etiqueta de cobertura sobre la foto (solo escritorio) */}
+          <div
+            data-hero-detalle
+            className="entrada absolute right-8 bottom-12 hidden items-center gap-3 border border-white/15 bg-marino-950/60 px-5 py-3.5 text-sm backdrop-blur-md lg:flex xl:right-12"
+            style={{ "--retraso": "1.2s" }}
+          >
+            <span className="relative flex size-2.5">
+              <span className="latido absolute inline-flex size-full rounded-full bg-dorado" />
+              <span className="relative inline-flex size-2.5 rounded-full bg-dorado" />
+            </span>
+            Base en El Ejido · Toda la provincia de Almería
+          </div>
+
+          {/* Indicador de scroll */}
+          <div
+            data-hero-detalle
+            aria-hidden="true"
+            className="entrada absolute bottom-8 left-1/2 hidden h-14 w-px -translate-x-1/2 overflow-hidden bg-white/15 md:block lg:left-12 lg:translate-x-0"
+            style={{ "--retraso": "1.3s" }}
+          >
+            <span className="indicador-scroll absolute inset-0 block bg-dorado" />
           </div>
         </div>
       </Parallax>

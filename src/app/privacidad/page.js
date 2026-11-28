@@ -31,8 +31,10 @@ export default function Privacidad() {
 
             <h2>Qué datos tratamos y para qué</h2>
             <p>
-              Esta web no guarda en ningún servidor los datos del formulario de presupuesto. Al enviarlo, el mensaje se
-              abre en tu WhatsApp o en tu correo y eres tú quien decide enviarlo.
+              Cuando envías el formulario de presupuesto, tus datos (nombre, teléfono, correo si lo indicas, localidad,
+              tipo de trabajo y mensaje) nos llegan por correo electrónico a través de Web3Forms, un servicio que actúa
+              como encargado del tratamiento y se limita a hacernos llegar el mensaje. Esta web no guarda los datos en
+              ninguna base de datos propia.
             </p>
             <p>
               Si nos escribes por WhatsApp, por correo o por teléfono, trataremos los datos que nos facilites (nombre,
@@ -54,8 +56,10 @@ export default function Privacidad() {
 
             <h2>Con quién se comparten</h2>
             <p>
-              No cedemos tus datos a terceros, salvo obligación legal. Si usas WhatsApp, ese servicio se rige por sus
-              propias condiciones y política de privacidad.
+              No cedemos tus datos a terceros, salvo obligación legal. Para recibir el formulario usamos Web3Forms
+              (
+              <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Web3Forms</a>
+              ). Si usas WhatsApp, ese servicio se rige por sus propias condiciones y política de privacidad.
             </p>
 
             <h2>Tus derechos</h2>

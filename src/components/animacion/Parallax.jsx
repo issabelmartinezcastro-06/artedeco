@@ -8,12 +8,14 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /**
- * Efecto de profundidad (parallax) con GSAP + ScrollTrigger:
- * al hacer scroll, la imagen [data-parallax] se desplaza más despacio que el texto.
+ * Efectos ligados al scroll en la portada (GSAP + ScrollTrigger):
+ *  - [data-parallax]: la imagen baja más despacio que la página (profundidad).
+ *  - [data-hero-texto]: el texto sube y se desvanece al salir de pantalla.
+ *  - [data-hero-detalle]: elementos secundarios que se van antes.
  *
- * La entrada inicial de la portada va con CSS (clase .entrada en globals.css),
- * no con JavaScript: así no hay parpadeo al cargar y no se retrasa el LCP
- * (el tiempo que tarda en verse el elemento principal, que Google mide).
+ * La entrada inicial va con CSS (globals.css), no con JavaScript: así no hay
+ * parpadeo al cargar y no se retrasa el LCP (lo que tarda en verse lo principal).
+ * Con "reducir movimiento" activado en el sistema, no se anima nada.
  */
 export function Parallax({ children, className }) {
   const ambito = useRef(null);
@@ -22,11 +24,10 @@ export function Parallax({ children, className }) {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.to("[data-parallax]", {
-          yPercent: 12,
-          ease: "none",
-          scrollTrigger: { trigger: ambito.current, start: "top top", end: "bottom top", scrub: true },
-        });
+        const scrollTrigger = { trigger: ambito.current, start: "top top", end: "bottom top", scrub: true };
+        gsap.fromTo("[data-parallax]", { yPercent: 0, scale: 1.04 }, { yPercent: 14, scale: 1.12, ease: "none", scrollTrigger });
+        gsap.to("[data-hero-texto]", { yPercent: -18, opacity: 0.15, ease: "none", scrollTrigger });
+        gsap.to("[data-hero-detalle]", { y: -40, opacity: 0, ease: "none", scrollTrigger: { ...scrollTrigger, end: "40% top" } });
       });
     },
     { scope: ambito }

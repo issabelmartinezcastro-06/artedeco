@@ -35,13 +35,14 @@ export default function Presupuesto() {
         <div className="contenedor grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="text-3xl text-marino-900">Formulario de presupuesto</h2>
-            <p className="mt-3 mb-8 text-pizarra">
-              Al enviarlo se abrirá WhatsApp con tu mensaje ya escrito. Solo tienes que pulsar enviar.
+            <p className="mt-3 mb-10 text-pizarra">
+              {process.env.NEXT_PUBLIC_WEB3FORMS_KEY
+                ? "Rellena el formulario y te contestaremos lo antes posible."
+                : "Al enviarlo se abrirá WhatsApp con tu mensaje ya escrito. Solo tienes que pulsar enviar."}
             </p>
             <FormularioPresupuesto
               servicios={servicios.map((s) => s.nombre)}
               whatsapp={contacto.whatsapp}
-              email={contacto.email}
             />
           </div>
 
