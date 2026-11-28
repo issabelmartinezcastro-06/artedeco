@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# CROMA — web de pintura, decoración y acabados
 
-## Getting Started
+Web de CROMA, marca comercial de Pinturas Juanra (El Ejido, Almería).
 
-First, run the development server:
+Next.js 16 (App Router) · React 19 · JavaScript · Tailwind CSS 4 · shadcn/ui (Base UI) · Lucide · GSAP · Motion.
+
+## Arrancar en local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # compilación de producción
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Dónde se cambia cada cosa
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Qué | Archivo |
+|---|---|
+| Teléfono, WhatsApp, correo, horario, dirección, datos legales, redes | `src/config/site.js` |
+| Servicios (textos, lo que incluye, preguntas, fotos) | `src/content/servicios.js` |
+| Fotos de trabajos y sus textos alternativos | `src/content/trabajos.js` + `src/assets/trabajos/` |
+| Zonas de servicio | `src/content/zonas.js` |
+| Menú | `src/content/navegacion.js` |
+| Logotipo (provisional, solo texto) | `src/components/marca/Logotipo.jsx` |
+| Icono de la pestaña (provisional) | `src/app/icon.svg` |
+| Colores y tipografía | `src/app/globals.css` y `src/app/layout.js` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Regla: **no inventar datos**. Lo que no esté confirmado se deja en `null` y la web no lo muestra.
 
-## Learn More
+## Antes de publicar con dominio
 
-To learn more about Next.js, take a look at the following resources:
+1. En Vercel → Settings → Environment Variables, añade `NEXT_PUBLIC_SITE_URL` con el dominio definitivo (p. ej. `https://www.dominio.es`, sin barra final) y vuelve a desplegar.
+   Mientras no exista, todas las páginas llevan `noindex` y no se publica el sitemap, para que Google no indexe la dirección provisional de vercel.app.
+2. Completa en `src/config/site.js` los datos marcados como `[PENDIENTE]` (NIF, domicilio fiscal, horario…).
+3. Revisa los textos legales (aviso legal, privacidad, cookies) con un asesor.
+4. Alta del dominio en Google Search Console y envío de `/sitemap.xml`.
+5. Valida los datos estructurados en https://search.google.com/test/rich-results
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## SEO: CROMA y Pinturas Juanra
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- La marca visible es CROMA. El pie de página indica que CROMA es una marca comercial de Pinturas Juanra (dato legal real).
+- Los datos estructurados (`src/lib/datos-estructurados.js`) usan `legalName` y `alternateName` con "Pinturas Juanra".
+- No se usa "antes conocido como…" hasta que se decida cómo comunicar el cambio de marca.
+- No hay reseñas ni valoraciones en los datos estructurados.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Cada `git push` a `main` despliega automáticamente en Vercel.

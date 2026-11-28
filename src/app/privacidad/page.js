@@ -1,0 +1,73 @@
+import { Dato } from "@/components/legal/Dato";
+import { CabeceraPagina } from "@/components/secciones/CabeceraPagina";
+import { site } from "@/config/site";
+
+export const metadata = {
+  title: "Política de privacidad",
+  description: `Cómo trata ${site.nombre} los datos personales de quienes contactan a través de la web.`,
+  alternates: { canonical: "/privacidad" },
+  robots: { index: false, follow: true },
+};
+
+/*
+ * Texto base conforme al RGPD (Reglamento UE 2016/679) y la LOPDGDD (Ley Orgánica 3/2018).
+ * Recomendable que lo revise un asesor antes de publicar.
+ */
+export default function Privacidad() {
+  const { legal, contacto } = site;
+  return (
+    <>
+      <CabeceraPagina migas={[{ nombre: "Privacidad", ruta: "/privacidad" }]} titulo="Política de privacidad" />
+      <section className="py-16 md:py-20">
+        <div className="contenedor">
+          <div className="prosa">
+            <h2>Responsable del tratamiento</h2>
+            <ul>
+              <li>Responsable: <Dato valor={legal.titular} /> ({site.nombreLegal})</li>
+              <li>NIF: <Dato valor={legal.nif} /></li>
+              <li>Domicilio: <Dato valor={legal.domicilioFiscal} /></li>
+              <li>Correo de contacto: <Dato valor={contacto.email} /></li>
+            </ul>
+
+            <h2>Qué datos tratamos y para qué</h2>
+            <p>
+              Esta web no guarda en ningún servidor los datos del formulario de presupuesto. Al enviarlo, el mensaje se
+              abre en tu WhatsApp o en tu correo y eres tú quien decide enviarlo.
+            </p>
+            <p>
+              Si nos escribes por WhatsApp, por correo o por teléfono, trataremos los datos que nos facilites (nombre,
+              teléfono, localidad y descripción del trabajo) con la única finalidad de responder a tu consulta y, en su
+              caso, preparar y gestionar tu presupuesto.
+            </p>
+
+            <h2>Base legal</h2>
+            <p>
+              El consentimiento que das al contactarnos y, si contratas un trabajo, la ejecución de ese contrato o de las
+              medidas previas que nos pidas.
+            </p>
+
+            <h2>Cuánto tiempo conservamos los datos</h2>
+            <p>
+              Mientras sea necesario para atender tu solicitud y, si se realiza un trabajo, durante los plazos que exige
+              la ley (por ejemplo, la normativa fiscal).
+            </p>
+
+            <h2>Con quién se comparten</h2>
+            <p>
+              No cedemos tus datos a terceros, salvo obligación legal. Si usas WhatsApp, ese servicio se rige por sus
+              propias condiciones y política de privacidad.
+            </p>
+
+            <h2>Tus derechos</h2>
+            <p>
+              Puedes pedir acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad de
+              tus datos escribiendo a <Dato valor={contacto.email} />. También puedes presentar una reclamación ante la
+              Agencia Española de Protección de Datos (
+              <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">www.aepd.es</a>).
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
