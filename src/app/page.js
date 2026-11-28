@@ -16,9 +16,9 @@ import juanraTrabajando from "@/assets/equipo/juanra-trabajando.jpg";
 
 export const metadata = {
   // En la portada el título es absoluto (no usa la plantilla "%s | CROMA")
-  title: { absolute: "CROMA | Pintores en El Ejido · Pintura, decoración y acabados" },
+  title: { absolute: "CROMA | Pintores en El Ejido y Almería · Pintura, decoración y acabados" },
   description:
-    "Empresa de pintura y decoración en El Ejido (Almería). Pintura de viviendas y fachadas, alisado de paredes, quitar gotelé, papel pintado, madera e impermeabilización. Pide presupuesto.",
+    "Empresa de pintura y decoración en El Ejido, con servicio en toda la provincia de Almería. Pintura de viviendas y fachadas, alisado de paredes, quitar gotelé, papel pintado, madera e impermeabilización. Pide presupuesto.",
   alternates: { canonical: "/" },
 };
 
@@ -66,7 +66,7 @@ export default function Inicio() {
       <Parallax className="relative overflow-hidden bg-white">
         <div className="contenedor grid items-center gap-10 pt-8 pb-14 md:pt-14 md:pb-24 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <p className="antetitulo entrada">Pintura y decoración · El Ejido</p>
+            <p className="antetitulo entrada">El Ejido · Toda la provincia de Almería</p>
             <h1
               className="entrada mt-6 text-[2.75rem] leading-[1.02] text-marino-900 sm:text-6xl lg:text-[4.4rem]"
               style={{ "--retraso": "0.08s" }}
@@ -77,9 +77,9 @@ export default function Inicio() {
               className="entrada mt-6 max-w-xl text-base leading-relaxed text-pizarra md:text-lg"
               style={{ "--retraso": "0.16s" }}
             >
-              Pintamos y renovamos viviendas, fachadas y locales en El Ejido y Almería. Paredes lisas, papel
-              pintado, efectos decorativos, madera e impermeabilización, con el cuidado de un trabajo bien
-              hecho.
+              Pintamos y renovamos viviendas, fachadas y locales. Con base en El Ejido, trabajamos en toda la
+              provincia de Almería sin límite de desplazamiento: paredes lisas, papel pintado, efectos
+              decorativos, madera e impermeabilización.
             </p>
             <div className="entrada mt-9" style={{ "--retraso": "0.24s" }}>
               <BotonesContacto />
@@ -291,16 +291,20 @@ export default function Inicio() {
           <div className="md:col-span-7">
             <p className="antetitulo">Dónde trabajamos</p>
             <h2 id="titulo-zona" className="mt-4 text-4xl leading-tight text-marino-900 md:text-5xl">
-              Pintores en El Ejido
+              El Ejido y toda la provincia de Almería
             </h2>
             <p className="mt-5 max-w-xl text-pizarra">
-              Nuestra base está en El Ejido, donde realizamos la mayoría de nuestros trabajos. Si tu obra está en
-              otra localidad de Almería, consúltanos sin compromiso.
+              Nuestra base está en El Ejido y nos desplazamos a cualquier localidad de la provincia de Almería,
+              sin límite de distancia. Allí donde esté tu obra, te preparamos un presupuesto sin compromiso.
             </p>
           </div>
-          <div className="md:col-span-5 md:justify-self-end">
+          <div className="flex flex-col gap-3 md:col-span-5 md:justify-self-end">
             <Link href="/zonas/el-ejido" className={buttonVariants({ variant: "outline", size: "xl" })}>
-              Pintura en El Ejido
+              Pintores en El Ejido
+              <ArrowRight aria-hidden="true" />
+            </Link>
+            <Link href="/zonas/almeria" className={buttonVariants({ variant: "outline", size: "xl" })}>
+              Toda la provincia de Almería
               <ArrowRight aria-hidden="true" />
             </Link>
           </div>

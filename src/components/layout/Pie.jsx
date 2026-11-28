@@ -5,7 +5,7 @@ import { servicios } from "@/content/servicios";
 import { zonas } from "@/content/zonas";
 
 export function Pie() {
-  const { contacto, redes, direccion } = site;
+  const { contacto, redes } = site;
   const telefono = enlaceTelefono();
   const whatsapp = enlaceWhatsApp();
 
@@ -15,9 +15,7 @@ export function Pie() {
         <div className="md:col-span-4">
           <Logotipo claro />
           <p className="mt-5 max-w-xs text-sm leading-relaxed">{site.lema}.</p>
-          <p className="mt-6 text-sm">
-            {direccion.localidad}, {direccion.provincia}
-          </p>
+          <p className="mt-6 text-sm">{site.cobertura}.</p>
         </div>
 
         <nav aria-label="Servicios" className="md:col-span-3">
@@ -44,7 +42,9 @@ export function Pie() {
             <li><Link href="/sobre-nosotros" className="hover:text-white">Sobre nosotros</Link></li>
             {zonas.filter((z) => z.pagina).map((z) => (
               <li key={z.slug}>
-                <Link href={`/zonas/${z.slug}`} className="hover:text-white">Pintores en {z.nombre}</Link>
+                <Link href={`/zonas/${z.slug}`} className="hover:text-white">
+                  {z.tipo === "provincia" ? `Provincia de ${z.nombre}` : `Pintores en ${z.nombre}`}
+                </Link>
               </li>
             ))}
             <li><Link href="/presupuesto" className="hover:text-white">Presupuesto</Link></li>

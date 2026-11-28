@@ -6,7 +6,7 @@ import { categorias, trabajosPublicados } from "@/content/trabajos";
 export const metadata = {
   title: "Trabajos realizados de pintura y decoración",
   description:
-    "Fotos de trabajos reales: pintura interior, papel pintado, efectos decorativos, fachadas, lacado de muebles y reformas antes y después en El Ejido.",
+    "Fotos de trabajos reales: pintura interior, papel pintado, efectos decorativos, fachadas, lacado de muebles y reformas antes y después en El Ejido y la provincia de Almería.",
   alternates: { canonical: "/trabajos" },
 };
 

@@ -7,7 +7,7 @@ import { servicios } from "@/content/servicios";
 export const metadata = {
   title: "Pedir presupuesto de pintura en El Ejido",
   description:
-    "Solicita presupuesto sin compromiso para pintura, decoración o acabados en El Ejido. Escríbenos por WhatsApp, llámanos o rellena el formulario.",
+    "Solicita presupuesto sin compromiso para pintura, decoración o acabados en El Ejido y toda la provincia de Almería. Escríbenos por WhatsApp, llámanos o rellena el formulario.",
   alternates: { canonical: "/presupuesto" },
 };
 
@@ -69,7 +69,8 @@ export default function Presupuesto() {
                   <span>
                     <span className="block text-xs tracking-[0.18em] text-white/60 uppercase">Zona</span>
                     <span className="mt-1 block">
-                      {direccion.localidad} ({direccion.provincia})
+                      Base en {direccion.localidad}. Toda la provincia de {direccion.provincia}, sin límite de
+                      desplazamiento.
                     </span>
                   </span>
                 </li>

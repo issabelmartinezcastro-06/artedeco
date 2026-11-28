@@ -19,7 +19,7 @@ export const servicios = [
     icono: "PaintRoller",
     tituloSeo: "Pintura interior de viviendas en El Ejido",
     metaDescripcion:
-      "Pintamos paredes y techos de pisos, casas y locales en El Ejido y Almería. Protección de muebles y suelos, preparación de superficies y acabado limpio.",
+      "Pintamos paredes y techos de pisos, casas y locales en El Ejido y toda la provincia de Almería. Protección de muebles y suelos, preparación de superficies y acabado limpio.",
     resumen:
       "Paredes y techos de pisos, casas y locales, con la preparación que necesita cada superficie para que el acabado dure.",
     intro: [

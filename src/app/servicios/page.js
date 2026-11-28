@@ -6,7 +6,7 @@ import { servicios } from "@/content/servicios";
 export const metadata = {
   title: "Servicios de pintura y decoración en El Ejido",
   description:
-    "Pintura interior y exterior, fachadas, alisado de paredes y gotelé, papel pintado y efectos decorativos, barnizado de madera, impermeabilización y tratamiento de humedades en El Ejido.",
+    "Pintura interior y exterior, fachadas, alisado de paredes y gotelé, papel pintado y efectos decorativos, barnizado de madera, impermeabilización y tratamiento de humedades en El Ejido y toda la provincia de Almería.",
   alternates: { canonical: "/servicios" },
 };
 
@@ -17,7 +17,7 @@ export default function Servicios() {
         migas={[{ nombre: "Servicios", ruta: "/servicios" }]}
         antetitulo="Servicios"
         titulo="Servicios de pintura, decoración y acabados"
-        entradilla="Trabajamos en viviendas, edificios, locales y naves de El Ejido. Cada servicio empieza por una buena preparación de la superficie, porque de ella depende que el acabado dure."
+        entradilla="Trabajamos en viviendas, edificios, locales y naves de El Ejido y de toda la provincia de Almería. Cada servicio empieza por una buena preparación de la superficie, porque de ella depende que el acabado dure."
       />
       <section className="py-16 md:py-24">
         <div className="contenedor">

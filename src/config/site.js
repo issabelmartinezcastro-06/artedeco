@@ -30,8 +30,10 @@ export const site = {
   nombreLegal: "Pinturas Juanra",
   /** Frase corta de marca */
   lema: "Pintura, decoración y acabados profesionales",
+  /** Zona de trabajo [Isabel, 28/11/2026]: toda la provincia, sin límite de desplazamiento */
+  cobertura: "Con base en El Ejido, trabajamos en toda la provincia de Almería",
   descripcion:
-    "Empresa de pintura y decoración en El Ejido (Almería): pintura interior y exterior, fachadas, alisado de paredes y eliminación de gotelé, papel pintado, efectos decorativos, barnizado de madera e impermeabilización de terrazas.",
+    "Empresa de pintura y decoración con base en El Ejido y servicio en toda la provincia de Almería: pintura interior y exterior, fachadas, alisado de paredes y eliminación de gotelé, papel pintado, efectos decorativos, barnizado de madera e impermeabilización de terrazas.",
 
   url: dominioDefinitivo ?? urlProvisional,
   /** true solo cuando ya hay dominio definitivo configurado */
@@ -49,7 +51,7 @@ export const site = {
     telefono: "+34673496242", // [facebook] + [tarjeta]
     telefonoVisible: "673 49 62 42",
     whatsapp: "34673496242", // [facebook] el botón de WhatsApp de la página usa este número
-    email: "juanra@live.com", // [tarjeta] — PENDIENTE confirmar que sigue activo
+    email: "rubendoblas0425@gmail.com", // [Isabel, 28/11/2026]
     horario: null, // [PENDIENTE] p. ej. "Lunes a viernes, de 8:00 a 18:00"
   },
 

@@ -23,6 +23,14 @@ function limpiar(obj) {
   );
 }
 
+/** Zonas: localidades como City y la provincia como AdministrativeArea */
+function areaServida() {
+  return zonas.map((z) => ({
+    "@type": z.tipo === "provincia" ? "AdministrativeArea" : "City",
+    name: z.tipo === "provincia" ? `Provincia de ${z.nombre}` : z.nombre,
+  }));
+}
+
 export function esquemaNegocio({ imagen } = {}) {
   const { contacto, direccion, redes } = site;
   return limpiar({
@@ -47,7 +55,7 @@ export function esquemaNegocio({ imagen } = {}) {
       addressRegion: direccion.provincia,
       addressCountry: direccion.pais,
     }),
-    areaServed: zonas.map((z) => ({ "@type": "City", name: z.nombre })),
+    areaServed: areaServida(),
     sameAs: [redes.facebook, redes.instagram, redes.perfilEmpresaGoogle].filter(Boolean),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -86,7 +94,7 @@ export function esquemaServicio(servicio) {
     url: urlAbsoluta(`/servicios/${servicio.slug}`),
     serviceType: servicio.nombre,
     provider: { "@id": ID_NEGOCIO },
-    areaServed: zonas.map((z) => ({ "@type": "City", name: z.nombre })),
+    areaServed: areaServida(),
   };
 }
 

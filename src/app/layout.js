@@ -24,7 +24,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.nombre} | Pintura y decoración en El Ejido`,
+    default: `${site.nombre} | Pintura y decoración en El Ejido y Almería`,
     template: `%s | ${site.nombre}`,
   },
   description: site.descripcion,

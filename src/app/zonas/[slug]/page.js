@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Aparecer } from "@/components/animacion/Aparecer";
 import { BotonesContacto } from "@/components/contacto/BotonesContacto";
@@ -8,6 +10,10 @@ import { TarjetaServicio } from "@/components/secciones/TarjetaServicio";
 import { servicios } from "@/content/servicios";
 import { trabajos } from "@/content/trabajos";
 import { obtenerZona, zonasConPagina } from "@/content/zonas";
+import { buttonVariants } from "@/components/ui/button";
+
+// Foto de cada zona (claves de src/content/trabajos.js)
+const fotoZona = { "el-ejido": "fachadaEdificio", almeria: "salonEscalera" };
 
 export function generateStaticParams() {
   return zonasConPagina.map((z) => ({ slug: z.slug }));
@@ -33,15 +39,16 @@ export default async function PaginaZona({ params }) {
   const zona = obtenerZona(slug);
   if (!zona) notFound();
 
-  const foto = trabajos.fachadaEdificio;
+  const foto = trabajos[fotoZona[zona.slug]] ?? trabajos.fachadaEdificio;
+  const otras = zonasConPagina.filter((z) => z.slug !== zona.slug);
 
   return (
     <>
       <CabeceraPagina
         migas={[{ nombre: `Pintores en ${zona.nombre}`, ruta: `/zonas/${zona.slug}` }]}
-        antetitulo={`${zona.nombre} · ${zona.provincia}`}
+        antetitulo={zona.antetitulo}
         titulo={`Pintores en ${zona.nombre}`}
-        entradilla={`Pintura, decoración y acabados profesionales para viviendas, edificios y locales de ${zona.nombre}.`}
+        entradilla={zona.entradilla}
       >
         <BotonesContacto tono="oscuro" />
       </CabeceraPagina>
@@ -54,6 +61,16 @@ export default async function PaginaZona({ params }) {
                 {p}
               </p>
             ))}
+            {otras.length > 0 && (
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                {otras.map((z) => (
+                  <Link key={z.slug} href={`/zonas/${z.slug}`} className={buttonVariants({ variant: "outline", size: "xl" })}>
+                    {z.tipo === "provincia" ? "Servicio en toda la provincia" : `Pintores en ${z.nombre}`}
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
           <Aparecer className="lg:col-span-5">
             <figure>

@@ -7,7 +7,7 @@ import juanraRetrato from "@/assets/equipo/juanra-retrato.jpg";
 
 export const metadata = {
   title: "Sobre nosotros",
-  description: `Conoce a ${site.responsable.nombreCorto} y al equipo de CROMA, empresa de pintura, decoración y acabados en El Ejido (Almería).`,
+  description: `Conoce a ${site.responsable.nombreCorto} y al equipo de CROMA, empresa de pintura, decoración y acabados en El Ejido y toda la provincia de Almería.`,
   alternates: { canonical: "/sobre-nosotros" },
 };
 
@@ -69,6 +69,9 @@ export default function SobreNosotros() {
             <p>
               Durante todo este tiempo ha pintado viviendas, fachadas y locales, ha alisado paredes, ha colocado
               papel pintado y ha restaurado madera. Ese trabajo diario es la base de CROMA.
+            </p>
+            <p>
+              Con base en El Ejido, trabajamos en toda la provincia de Almería, sin límite de desplazamiento.
             </p>
             <p>
               Con CROMA damos un paso más: una empresa especializada en pintura, decoración, revestimientos y

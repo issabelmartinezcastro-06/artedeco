@@ -29,8 +29,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // Mientras solo haya una zona, /zonas lleva a El Ejido (temporal: cambiará al añadir zonas)
-      { source: "/zonas", destination: "/zonas/el-ejido", permanent: false },
+      // /zonas lleva a la página de toda la provincia, que enlaza con El Ejido
+      { source: "/zonas", destination: "/zonas/almeria", permanent: false },
     ];
   },
   turbopack: {

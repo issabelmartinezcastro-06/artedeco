@@ -51,7 +51,7 @@ export default async function PaginaServicio({ params }) {
           { nombre: "Servicios", ruta: "/servicios" },
           { nombre: servicio.nombreCorto, ruta: `/servicios/${servicio.slug}` },
         ]}
-        antetitulo="Servicio · El Ejido"
+        antetitulo="Servicio · El Ejido y provincia de Almería"
         titulo={servicio.nombre}
         entradilla={servicio.resumen}
       >
