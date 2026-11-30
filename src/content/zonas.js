@@ -22,6 +22,13 @@ export const zonas = [
     antetitulo: "Nuestra base · Almería",
     principal: true,
     pagina: true,
+    mapa: {
+      vista: "poniente",
+      destacado: "El Ejido",
+      consulta: "Poniente Almeriense, Almería",
+      titulo: "Nuestra zona: el Poniente de Almería",
+      texto: "Nuestra base está en El Ejido y trabajamos en todo el Poniente de Almería. También nos desplazamos al resto de la provincia.",
+    },
     tituloSeo: "Pintores en El Ejido",
     metaDescripcion:
       "Empresa de pintura y decoración con base en El Ejido: pintura de viviendas, fachadas, alisado de paredes, papel pintado, madera e impermeabilización. Pide presupuesto.",
@@ -40,6 +47,12 @@ export const zonas = [
     antetitulo: "Toda la provincia",
     principal: false,
     pagina: true,
+    mapa: {
+      vista: "provincia",
+      consulta: "Provincia de Almería",
+      titulo: "Dónde trabajamos",
+      texto: "Trabajamos en cualquier punto de la provincia de Almería, sin límite de desplazamiento. Nuestra base está en el Poniente.",
+    },
     tituloSeo: "Pintores en Almería: servicio en toda la provincia",
     metaDescripcion:
       "Pintores profesionales en toda la provincia de Almería, con base en El Ejido. Pintura de viviendas y fachadas, decoración, madera e impermeabilización. Sin límite de desplazamiento.",

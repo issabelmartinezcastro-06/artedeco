@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Aparecer } from "@/components/animacion/Aparecer";
 import { BotonesContacto } from "@/components/contacto/BotonesContacto";
 import { CabeceraPagina } from "@/components/secciones/CabeceraPagina";
+import { MapaZona } from "@/components/secciones/MapaZona";
 import { SeccionCta } from "@/components/secciones/SeccionCta";
 import { TarjetaServicio } from "@/components/secciones/TarjetaServicio";
 import { servicios } from "@/content/servicios";
@@ -82,6 +83,18 @@ export default async function PaginaZona({ params }) {
           </Aparecer>
         </div>
       </section>
+
+      {zona.mapa && (
+        <section aria-labelledby="titulo-mapa" className="pb-16 md:pb-24">
+          <div className="contenedor">
+            <h2 id="titulo-mapa" className="text-3xl text-marino-900 md:text-4xl">
+              {zona.mapa.titulo}
+            </h2>
+            <p className="mt-3 mb-8 max-w-prose leading-relaxed text-pizarra">{zona.mapa.texto}</p>
+            <MapaZona {...zona.mapa} />
+          </div>
+        </section>
+      )}
 
       <section aria-labelledby="titulo-servicios-zona" className="bg-piedra py-16 md:py-24">
         <div className="contenedor">

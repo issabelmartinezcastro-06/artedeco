@@ -78,11 +78,11 @@ export const site = {
     pais: "ES",
   },
 
-  /** Datos legales para el aviso legal [PENDIENTE] */
+  /** Datos legales para el aviso legal y la privacidad */
   legal: {
     titular: "Juan Ramón Martínez Gómez", // [Isabel, 30/11/2026]
-    nif: null,
-    domicilioFiscal: null,
+    nif: "53708685M", // [Isabel, 30/11/2026]
+    domicilioFiscal: "Plaza La Petanca, n.º 9, 1.º C, 04710 Santa María del Águila, El Ejido (Almería)", // [Isabel, 30/11/2026] solo para las páginas legales
   },
 
   redes: {
