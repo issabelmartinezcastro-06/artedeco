@@ -6,7 +6,7 @@ import { servicios } from "@/content/servicios";
 export const metadata = {
   title: "Servicios de pintura y decoración en El Ejido",
   description:
-    "Pintura interior y exterior, fachadas, alisado de paredes y gotelé, papel pintado y efectos decorativos, barnizado de madera, impermeabilización y tratamiento de humedades en El Ejido y toda la provincia de Almería.",
+    "Pintura interior y exterior, alisado y gotelé, papel pintado, madera, impermeabilización y humedades en El Ejido y la provincia de Almería.",
   alternates: { canonical: "/servicios" },
 };
 

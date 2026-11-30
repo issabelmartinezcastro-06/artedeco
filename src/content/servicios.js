@@ -289,7 +289,7 @@ export const servicios = [
     nombre: "Tratamiento de humedades y protección de superficies",
     nombreCorto: "Humedades y protección",
     icono: "ShieldCheck",
-    tituloSeo: "Tratamiento de humedades y protección de superficies en El Ejido",
+    tituloSeo: "Tratamiento de humedades en El Ejido",
     metaDescripcion:
       "Detección y tratamiento de humedades, pinturas antimoho y protección de paredes, suelos y superficies en El Ejido y Almería.",
     resumen:

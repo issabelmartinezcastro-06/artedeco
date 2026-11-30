@@ -18,9 +18,9 @@ import brocha from "@/assets/hero/brocha-pintura-fondo-oscuro.jpg";
 
 export const metadata = {
   // En la portada el título es absoluto (no usa la plantilla "%s | Artedecó")
-  title: { absolute: "Artedecó | Pintores en El Ejido y Almería · Pintura, decoración y acabados" },
+  title: { absolute: "Artedecó | Pintores en El Ejido y Almería" },
   description:
-    "Empresa de pintura y decoración en El Ejido, con servicio en toda la provincia de Almería. Pintura de viviendas y fachadas, alisado de paredes, quitar gotelé, papel pintado, madera e impermeabilización. Pide presupuesto.",
+    "Pintores en El Ejido y toda la provincia de Almería: pintura de viviendas y fachadas, quitar gotelé, papel pintado e impermeabilización. Pide presupuesto.",
   alternates: { canonical: "/" },
 };
 

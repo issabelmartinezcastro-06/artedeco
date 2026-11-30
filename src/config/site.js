@@ -45,7 +45,7 @@ export const site = {
   /** Persona al frente del negocio */
   responsable: {
     nombreCorto: "Juanra",
-    nombreCompleto: "Juan Ramón Martínez Gómez", // [tarjeta] — confirmar que es el titular legal
+    nombreCompleto: "Juan Ramón Martínez Gómez", // [tarjeta], confirmado como titular legal [Isabel, 30/11/2026]
   },
 
   contacto: {
@@ -54,7 +54,13 @@ export const site = {
     telefonoVisible: "673 49 62 42",
     whatsapp: "34673496242", // [facebook] el botón de WhatsApp de la página usa este número
     email: "rubendoblas0425@gmail.com", // [Isabel, 28/11/2026]
-    horario: null, // [PENDIENTE] p. ej. "Lunes a viernes, de 8:00 a 18:00"
+    horario: "Horario: de lunes a sábado, de 9:00 a 20:00", // [Isabel, 30/11/2026]
+    /** El mismo horario para Google. Si cambia uno, cambia el otro. */
+    horarioGoogle: {
+      dias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      abre: "09:00",
+      cierra: "20:00",
+    },
   },
 
   /**
@@ -74,7 +80,7 @@ export const site = {
 
   /** Datos legales para el aviso legal [PENDIENTE] */
   legal: {
-    titular: null, // p. ej. "Juan Ramón Martínez Gómez"
+    titular: "Juan Ramón Martínez Gómez", // [Isabel, 30/11/2026]
     nif: null,
     domicilioFiscal: null,
   },

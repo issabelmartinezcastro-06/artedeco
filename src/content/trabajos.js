@@ -90,8 +90,7 @@ export const trabajos = {
     alt: "Nave industrial con la fachada pintada en azul",
     titulo: "Fachada de nave",
     categoria: "exterior",
-    // PENDIENTE: se ve el rótulo de otra empresa. Publicar solo con su permiso o recortando el rótulo.
-    publicada: false,
+    // Se ve el rótulo de otra empresa: se puede publicar [Isabel, 30/11/2026]
   },
   salonEscalera: {
     imagen: salonEscalera,

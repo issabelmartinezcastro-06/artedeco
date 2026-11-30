@@ -44,6 +44,8 @@ export function esquemaNegocio({ imagen } = {}) {
     alternateName: site.nombreLegal,
     description: site.descripcion,
     url: urlAbsoluta("/"),
+    // Logo cuadrado sobre blanco (se genera con marca/generar-marca.cjs)
+    logo: urlAbsoluta("/logo-artedeco.png"),
     image: imagen ? urlAbsoluta(imagen) : null,
     telephone: contacto.telefono,
     email: contacto.email,
@@ -56,6 +58,12 @@ export function esquemaNegocio({ imagen } = {}) {
       addressCountry: direccion.pais,
     }),
     areaServed: areaServida(),
+    openingHoursSpecification: contacto.horarioGoogle && {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: contacto.horarioGoogle.dias,
+      opens: contacto.horarioGoogle.abre,
+      closes: contacto.horarioGoogle.cierra,
+    },
     sameAs: [redes.facebook, redes.instagram, redes.perfilEmpresaGoogle].filter(Boolean),
     hasOfferCatalog: {
       "@type": "OfferCatalog",

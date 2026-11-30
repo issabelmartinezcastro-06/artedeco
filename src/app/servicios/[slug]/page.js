@@ -8,6 +8,7 @@ import { CabeceraPagina } from "@/components/secciones/CabeceraPagina";
 import { SeccionCta } from "@/components/secciones/SeccionCta";
 import { TarjetaServicio } from "@/components/secciones/TarjetaServicio";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { site } from "@/config/site";
 import { obtenerServicio, servicios } from "@/content/servicios";
 import { fotosDe } from "@/content/trabajos";
 import { esquemaServicio } from "@/lib/datos-estructurados";
@@ -30,7 +31,16 @@ export async function generateMetadata({ params }) {
     title: servicio.tituloSeo,
     description: servicio.metaDescripcion,
     alternates: { canonical: `/servicios/${servicio.slug}` },
-    openGraph: foto ? { images: [{ url: foto.imagen.src, alt: foto.alt }] } : undefined,
+    // Sin foto propia no se define openGraph: así hereda la imagen general (app/opengraph-image.png).
+    // Si se define, hay que repetir los datos comunes porque sustituye al del layout.
+    ...(foto && {
+      openGraph: {
+        type: "website",
+        locale: "es_ES",
+        siteName: site.nombre,
+        images: [{ url: foto.imagen.src, alt: foto.alt }],
+      },
+    }),
   };
 }
 

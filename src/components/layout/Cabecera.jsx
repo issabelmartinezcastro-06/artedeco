@@ -69,7 +69,7 @@ export function Cabecera() {
           <Logotipo />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-4 md:flex lg:gap-8">
           {navegacion.map((item) => (
             <Link
               key={item.ruta}

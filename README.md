@@ -22,8 +22,8 @@ npm run lint
 | Fotos de trabajos y sus textos alternativos | `src/content/trabajos.js` + `src/assets/trabajos/` |
 | Zonas de servicio | `src/content/zonas.js` |
 | Menú | `src/content/navegacion.js` |
-| Logotipo (provisional, solo texto) | `src/components/marca/Logotipo.jsx` |
-| Icono de la pestaña (provisional) | `src/app/icon.svg` |
+| Logotipo (carta de colores) | `src/components/marca/Logotipo.jsx` |
+| Favicon, iconos y archivos para imprimir | `node marca/generar-marca.cjs` (los archivos para imprimir salen en `marca/exportados/`) |
 | Colores y tipografía | `src/app/globals.css` y `src/app/layout.js` |
 
 Regla: **no inventar datos**. Lo que no esté confirmado se deja en `null` y la web no lo muestra.
