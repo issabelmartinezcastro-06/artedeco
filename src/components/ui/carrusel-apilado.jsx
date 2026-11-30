@@ -13,8 +13,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
  */
 
 const VISIBLES = 2; // tarjetas a cada lado de la central
-const SEPARACION = 0.62; // parte del ancho de una tarjeta que hay que arrastrar para pasar a la siguiente
-const MUELLE = { type: "spring", stiffness: 170, damping: 26, mass: 0.8, restDelta: 0.001 };
+const SEPARACION = 0.48; // parte del ancho de una tarjeta que hay que arrastrar para pasar a la siguiente
+const MUELLE = { type: "spring", stiffness: 300, damping: 32, mass: 0.7, restDelta: 0.001 };
 
 /** Resto siempre positivo, para dar la vuelta en los dos sentidos */
 const vuelta = (n, total) => ((n % total) + total) % total;

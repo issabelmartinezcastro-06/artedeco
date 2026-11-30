@@ -20,7 +20,7 @@ export default function Trabajos() {
         {/* Resplandor en los colores de la marca, detrás de las fotos */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-64 h-[60vh] bg-[radial-gradient(60%_60%_at_50%_50%,rgb(184_151_90_/_0.32),rgb(61_90_128_/_0.28)_55%,transparent_100%)] blur-3xl"
+          className="pointer-events-none absolute inset-x-0 top-64 h-[60vh] bg-[radial-gradient(60%_60%_at_50%_50%,rgb(184_151_90_/_0.32),rgb(61_90_128_/_0.28)_55%,transparent_100%)] sm:blur-3xl"
         />
         <div className="contenedor relative z-10 pt-10 md:pt-14">
           <Migas migas={[{ nombre: "Trabajos", ruta: "/trabajos" }]} claro />

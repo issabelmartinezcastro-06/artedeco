@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
  * (y la descripción al pasar el ratón) y al pulsarla se abre en grande.
  *  - Con muchas fotos: se enderezan y las columnas suben al bajar por la página.
  *  - Con pocas: salen más grandes y se levantan hasta quedar de frente.
+ * En móvil se usa el scroll normal del teléfono, que es lo más fluido.
  * Con "reducir movimiento" activado se muestra sin animaciones.
  */
 
@@ -34,8 +35,8 @@ const useEsMovil = () =>
     () => false,
   );
 
-// Hueco bajo la última foto para que la barra flotante (y la de contacto en móvil) no la tapen
-const HUECO_FINAL = { movil: 160, escritorio: 108 };
+// Hueco bajo la última foto para que la barra flotante no la tape
+const HUECO_FINAL = 108;
 
 // Proporción de cada tarjeta: la de la foto, sin dejar que quede ni muy alta ni muy apaisada.
 // Los "antes y después" (cuadrados o 4:3) quedan sin recortar.
@@ -184,6 +185,33 @@ function Levantada({ columnas, alAbrir }) {
   );
 }
 
+/**
+ * Móvil: scroll normal del teléfono (el más fluido) y una entrada corta en cada foto.
+ * Nada se mueve con código mientras se arrastra el dedo.
+ */
+function Fluida({ columnas, alAbrir }) {
+  return (
+    <div className="flex items-start gap-2 px-3 pt-4 pb-40">
+      {columnas.map((fotos, i) => (
+        <div key={i} className="flex min-w-0 flex-1 flex-col gap-2">
+          {fotos.map((t) => (
+            <motion.div
+              key={t.clave}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              // Empieza un poco antes de asomar, para que no se vea el hueco al bajar deprisa
+              viewport={{ once: true, margin: "0px 0px 15% 0px" }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Tarjeta trabajo={t} alAbrir={alAbrir} />
+            </motion.div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Barra de filtros flotante: fija abajo y visible solo mientras la galería está en pantalla */
 function Filtros({ categorias, activo, alElegir, visible }) {
   const lista = useRef(null);
@@ -202,7 +230,7 @@ function Filtros({ categorias, activo, alElegir, visible }) {
       <div
         inert={!visible}
         className={cn(
-          "max-w-full overflow-hidden rounded-full border border-dorado/40 bg-marino-950/85 shadow-[0_12px_32px_rgb(0_0_0_/_0.45)] backdrop-blur-md",
+          "max-w-full overflow-hidden rounded-full border border-dorado/40 bg-marino-950/95 shadow-[0_12px_32px_rgb(0_0_0_/_0.45)] sm:bg-marino-950/85 sm:backdrop-blur-md",
           "transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none",
           visible ? "pointer-events-auto translate-y-0 opacity-100" : "translate-y-6 opacity-0",
         )}
@@ -308,16 +336,23 @@ export function GaleriaTrabajos({ trabajos, categorias }) {
         </div>
       ) : (
         // Al cambiar de filtro, lo anterior se desvanece y lo nuevo entra desenfocado
+        // (en móvil sin desenfoque y más rápido: el desenfoque da tirones)
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={filtro}
-            initial={{ opacity: 0, filter: "blur(10px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-            exit={{ opacity: 0, filter: "blur(8px)", transition: { duration: 0.22, ease: "easeIn" } }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            initial={esMovil ? { opacity: 0 } : { opacity: 0, filter: "blur(10px)" }}
+            animate={esMovil ? { opacity: 1 } : { opacity: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
+            exit={{
+              opacity: 0,
+              ...(!esMovil && { filter: "blur(8px)" }),
+              transition: { duration: esMovil ? 0.12 : 0.22, ease: "easeIn" },
+            }}
+            transition={{ duration: esMovil ? 0.2 : 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            {visibles.length >= MINIMO_PARA_RECORRIDO ? (
-              <Animada columnas={columnas} alAbrir={setIndice} hueco={esMovil ? HUECO_FINAL.movil : HUECO_FINAL.escritorio} />
+            {esMovil ? (
+              <Fluida columnas={columnas} alAbrir={setIndice} />
+            ) : visibles.length >= MINIMO_PARA_RECORRIDO ? (
+              <Animada columnas={columnas} alAbrir={setIndice} hueco={HUECO_FINAL} />
             ) : (
               <Levantada columnas={columnas} alAbrir={setIndice} />
             )}
