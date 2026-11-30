@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, LoaderCircle, MessageCircle } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { medir } from "@/components/legal/Analiticas";
 import { cn } from "@/lib/utils";
 
 /**
@@ -105,6 +106,7 @@ export function FormularioPresupuesto({ servicios, whatsapp }) {
       const json = await res.json();
       if (!json.success) throw new Error("rechazado");
       setEstado("enviado");
+      medir("generate_lead", { metodo: "formulario", trabajo: d.get("servicio") || "sin indicar" });
       form.reset();
     } catch {
       setEstado("error");

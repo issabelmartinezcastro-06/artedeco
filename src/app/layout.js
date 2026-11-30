@@ -2,6 +2,7 @@ import { Instrument_Serif, Manrope } from "next/font/google";
 import { Cabecera } from "@/components/layout/Cabecera";
 import { Pie } from "@/components/layout/Pie";
 import { BarraContactoMovil } from "@/components/contacto/BarraContactoMovil";
+import { Analiticas } from "@/components/legal/Analiticas";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -53,6 +54,7 @@ export default function RootLayout({ children }) {
         </main>
         <Pie />
         <BarraContactoMovil />
+        <Analiticas />
       </body>
     </html>
   );

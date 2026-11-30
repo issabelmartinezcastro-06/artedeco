@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logotipo } from "@/components/marca/Logotipo";
+import { BotonConfigurarCookies } from "@/components/legal/Analiticas";
 import { enlaceTelefono, enlaceWhatsApp, site } from "@/config/site";
 import { servicios } from "@/content/servicios";
 import { zonas } from "@/content/zonas";
@@ -102,6 +103,7 @@ export function Pie() {
             <li><Link href="/aviso-legal" className="hover:text-white">Aviso legal</Link></li>
             <li><Link href="/privacidad" className="hover:text-white">Privacidad</Link></li>
             <li><Link href="/cookies" className="hover:text-white">Cookies</Link></li>
+            <li><BotonConfigurarCookies className="cursor-pointer hover:text-white" /></li>
           </ul>
         </div>
       </div>

@@ -13,6 +13,8 @@ export const metadata = {
  * Texto base conforme al RGPD (Reglamento UE 2016/679) y la LOPDGDD (Ley Orgánica 3/2018).
  * Recomendable que lo revise un asesor antes de publicar.
  */
+const conAnalytics = Boolean(process.env.NEXT_PUBLIC_GA_ID);
+
 export default function Privacidad() {
   const { legal, contacto } = site;
   return (
@@ -42,11 +44,19 @@ export default function Privacidad() {
               teléfono, localidad y descripción del trabajo) con la única finalidad de responder a tu consulta y, en su
               caso, preparar y gestionar tu presupuesto.
             </p>
+            {conAnalytics && (
+              <p>
+                Si aceptas las cookies de análisis, Google Analytics recoge datos de navegación (páginas visitadas, tipo de
+                dispositivo, ciudad aproximada y si pulsas WhatsApp, teléfono o el formulario) para elaborar estadísticas
+                de uso de la web. No recoge tu nombre, teléfono ni el contenido de tus mensajes. Más detalles en la{" "}
+                <a href="/cookies">política de cookies</a>.
+              </p>
+            )}
 
             <h2>Base legal</h2>
             <p>
-              El consentimiento que das al contactarnos y, si contratas un trabajo, la ejecución de ese contrato o de las
-              medidas previas que nos pidas.
+              El consentimiento que das al contactarnos (y, para las estadísticas, al aceptar las cookies de análisis)
+              y, si contratas un trabajo, la ejecución de ese contrato o de las medidas previas que nos pidas.
             </p>
 
             <h2>Cuánto tiempo conservamos los datos</h2>
@@ -63,6 +73,15 @@ export default function Privacidad() {
               <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Web3Forms</a>
               ). Si usas WhatsApp, ese servicio se rige por sus propias condiciones y política de privacidad.
             </p>
+            {conAnalytics && (
+              <p>
+                Si aceptas las cookies de análisis, los datos de navegación los trata Google Ireland Limited como encargado
+                del tratamiento. Google puede tratarlos fuera del Espacio Económico Europeo con las garantías del Marco de
+                Privacidad de Datos UE-EE. UU. (
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Google</a>
+                ).
+              </p>
+            )}
 
             <h2>Tus derechos</h2>
             <p>
