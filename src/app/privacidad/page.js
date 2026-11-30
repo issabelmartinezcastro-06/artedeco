@@ -33,8 +33,9 @@ export default function Privacidad() {
             <p>
               Cuando envías el formulario de presupuesto, tus datos (nombre, teléfono, correo si lo indicas, localidad,
               tipo de trabajo y mensaje) nos llegan por correo electrónico a través de Web3Forms, un servicio que actúa
-              como encargado del tratamiento y se limita a hacernos llegar el mensaje. Esta web no guarda los datos en
-              ninguna base de datos propia.
+              como encargado del tratamiento. Esta web no guarda los datos en ninguna base de datos propia, pero
+              Web3Forms conserva una copia de cada mensaje en sus servidores durante el plazo que fijamos en nuestra
+              cuenta (como máximo, tres años).
             </p>
             <p>
               Si nos escribes por WhatsApp, por correo o por teléfono, trataremos los datos que nos facilites (nombre,
@@ -51,7 +52,8 @@ export default function Privacidad() {
             <h2>Cuánto tiempo conservamos los datos</h2>
             <p>
               Mientras sea necesario para atender tu solicitud y, si se realiza un trabajo, durante los plazos que exige
-              la ley (por ejemplo, la normativa fiscal).
+              la ley (por ejemplo, la normativa fiscal). La copia que guarda Web3Forms se borra al terminar el plazo
+              configurado en su panel o antes, si nos pides que la eliminemos.
             </p>
 
             <h2>Con quién se comparten</h2>
