@@ -47,7 +47,8 @@ export default function Privacidad() {
             {conAnalytics && (
               <p>
                 Si aceptas las cookies de análisis, Google Analytics recoge datos de navegación (páginas visitadas, tipo de
-                dispositivo, ciudad aproximada y si pulsas WhatsApp, teléfono o el formulario) para elaborar estadísticas
+                dispositivo, ciudad aproximada, si pulsas WhatsApp, teléfono o el formulario y qué zonas y municipios
+                consultas en el mapa) para elaborar estadísticas
                 de uso de la web. No recoge tu nombre, teléfono ni el contenido de tus mensajes. Más detalles en la{" "}
                 <a href="/cookies">política de cookies</a>.
               </p>

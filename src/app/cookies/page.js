@@ -37,7 +37,7 @@ export default function Cookies() {
                 <ul>
                   <li>
                     <strong>_ga</strong> y <strong>_ga_*</strong> (Google Analytics, de Google Ireland Limited): sirven
-                    para contar visitas y saber qué páginas se consultan, de forma estadística. Duran hasta 2 años.
+                    para contar visitas y saber qué páginas y qué municipios del mapa se consultan, de forma estadística. Duran hasta 2 años.
                   </li>
                 </ul>
                 <p>

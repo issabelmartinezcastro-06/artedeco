@@ -23,9 +23,6 @@ export const zonas = [
     principal: true,
     pagina: true,
     mapa: {
-      vista: "poniente",
-      destacado: "El Ejido",
-      consulta: "Poniente Almeriense, Almería",
       titulo: "Nuestra zona: el Poniente de Almería",
       texto: "Nuestra base está en El Ejido y trabajamos en todo el Poniente de Almería. También nos desplazamos al resto de la provincia.",
     },
@@ -48,8 +45,6 @@ export const zonas = [
     principal: false,
     pagina: true,
     mapa: {
-      vista: "provincia",
-      consulta: "Provincia de Almería",
       titulo: "Dónde trabajamos",
       texto: "Trabajamos en cualquier punto de la provincia de Almería, sin límite de desplazamiento. Nuestra base está en el Poniente.",
     },

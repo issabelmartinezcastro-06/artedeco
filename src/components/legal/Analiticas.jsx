@@ -15,6 +15,9 @@ import { buttonVariants } from "@/components/ui/button";
  *   (pie de página y página de cookies), que vuelve a abrir el aviso.
  * - Con Analytics activo se miden también los contactos: envío del formulario,
  *   clics en WhatsApp, teléfono y correo (ver la función medir).
+ * - El mapa de zonas envía "mapa_zona" (parámetro zona) y "mapa_municipio" (parámetros
+ *   municipio y zona). Para ver el ranking de municipios en Analytics hay que crear allí
+ *   la dimensión personalizada de evento "municipio".
  */
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;

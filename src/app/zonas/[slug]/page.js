@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Aparecer } from "@/components/animacion/Aparecer";
 import { BotonesContacto } from "@/components/contacto/BotonesContacto";
 import { CabeceraPagina } from "@/components/secciones/CabeceraPagina";
-import { MapaZona } from "@/components/secciones/MapaZona";
+import { MapaZona } from "@/components/ui/mapa-zona";
 import { SeccionCta } from "@/components/secciones/SeccionCta";
 import { TarjetaServicio } from "@/components/secciones/TarjetaServicio";
 import { servicios } from "@/content/servicios";
@@ -91,7 +91,7 @@ export default async function PaginaZona({ params }) {
               {zona.mapa.titulo}
             </h2>
             <p className="mt-3 mb-8 max-w-prose leading-relaxed text-pizarra">{zona.mapa.texto}</p>
-            <MapaZona {...zona.mapa} />
+            <MapaZona />
           </div>
         </section>
       )}
