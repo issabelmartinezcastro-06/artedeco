@@ -8,9 +8,10 @@ import { SeccionCta } from "@/components/secciones/SeccionCta";
 import { TarjetaServicio } from "@/components/secciones/TarjetaServicio";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buttonVariants } from "@/components/ui/button";
+import { CarruselApilado } from "@/components/ui/carrusel-apilado";
 import { site } from "@/config/site";
 import { servicios } from "@/content/servicios";
-import { trabajos } from "@/content/trabajos";
+import { fotosDe, trabajos } from "@/content/trabajos";
 import { esquemaNegocio, esquemaWeb } from "@/lib/datos-estructurados";
 import juanraTrabajando from "@/assets/equipo/juanra-trabajando.jpg";
 // Foto de banco de imágenes (Unsplash, Sandie Clarke, licencia Unsplash: uso comercial gratuito)
@@ -54,12 +55,25 @@ const pasos = [
   { titulo: "Revisión final", texto: "Repasamos contigo el resultado y entregamos todo limpio." },
 ];
 
-const destacados = ["muralSkyline", "salonPapelFloral", "fachadaEdificio", "rayasGrises", "mesaComedorLacada"];
+const destacados = [
+  "muralSkyline",
+  "salonPapelFloral",
+  "fachadaEdificio",
+  "rayasGrises",
+  "mesaComedorLacada",
+  "papelTropical",
+  "salonEscalera",
+  "efectoMetalizado",
+  "pasilloLadrillo",
+];
+
+// Nombres cortos para la pastilla de cada tarjeta del carrusel
+const etiquetas = { interior: "Interior", decoracion: "Decoración", exterior: "Fachada", madera: "Lacado" };
 
 export default function Inicio() {
   // Imagen para Google: un trabajo real, no la foto de banco de imágenes
   const fotoHero = trabajos.papelHojasDoradas;
-  const mosaico = destacados.map((c) => ({ clave: c, ...trabajos[c] }));
+  const carrusel = fotosDe(destacados).map((t) => ({ ...t, clave: t.imagen.src, etiqueta: etiquetas[t.categoria] }));
 
   return (
     <>
@@ -204,7 +218,7 @@ export default function Inicio() {
           <ul className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {servicios.map((s, i) => (
               <li key={s.slug}>
-                <TarjetaServicio servicio={s} numero={i + 1} />
+                <TarjetaServicio servicio={s} numero={i + 1} conSombra />
               </li>
             ))}
             <li className="flex flex-col justify-between bg-marino-900 p-7 text-white md:p-8">
@@ -223,7 +237,7 @@ export default function Inicio() {
       </section>
 
       {/* TRABAJOS */}
-      <section aria-labelledby="titulo-trabajos" className="bg-piedra py-20 md:py-28">
+      <section aria-labelledby="titulo-trabajos" className="overflow-x-clip bg-piedra py-20 md:py-28">
         <div className="contenedor">
           <Aparecer className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
@@ -238,38 +252,9 @@ export default function Inicio() {
             </Link>
           </Aparecer>
 
-          <ul className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-6 md:grid-rows-2 md:gap-4">
-            {mosaico.map((t, i) => (
-              <Aparecer
-                como="li"
-                key={t.clave}
-                retraso={i * 0.05}
-                className={
-                  i === 0
-                    ? "col-span-2 row-span-2 md:col-span-2"
-                    : i === 1
-                      ? "md:col-span-2"
-                      : i === 2
-                        ? "md:col-span-2 md:row-span-2"
-                        : "md:col-span-1"
-                }
-              >
-                <figure className="group relative h-full min-h-48 overflow-hidden bg-niebla md:min-h-56">
-                  <Image
-                    src={t.imagen}
-                    alt={t.alt}
-                    fill
-                    placeholder="blur"
-                    sizes="(min-width: 768px) 33vw, 50vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-marino-950/75 to-transparent p-4 pt-10 text-xs font-medium text-white sm:text-sm">
-                    {t.titulo}
-                  </figcaption>
-                </figure>
-              </Aparecer>
-            ))}
-          </ul>
+          <Aparecer className="mt-12">
+            <CarruselApilado elementos={carrusel} etiqueta="Trabajos destacados" />
+          </Aparecer>
         </div>
       </section>
 

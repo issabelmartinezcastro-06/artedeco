@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { IconoServicio } from "./IconoServicio";
 
-export function TarjetaServicio({ servicio, numero }) {
+export function TarjetaServicio({ servicio, numero, conSombra = false }) {
   return (
     <Link
       href={`/servicios/${servicio.slug}`}
-      className="group relative flex h-full flex-col bg-white p-7 transition-colors duration-300 hover:bg-marino-900 md:p-8"
+      // z-10 al pasar el ratón: la sombra se dibuja por encima de las tarjetas vecinas y esta parece levantarse
+      className={cn(
+        "group relative flex h-full flex-col bg-white p-7 transition-colors duration-300 hover:bg-marino-900 md:p-8",
+        conSombra &&
+          "transition-[background-color,box-shadow] hover:z-10 hover:shadow-[0_0_40px_6px_rgb(10_20_32/0.45),0_26px_40px_-14px_rgb(10_20_32/0.55)]"
+      )}
     >
       <div className="flex items-start justify-between">
         <IconoServicio
