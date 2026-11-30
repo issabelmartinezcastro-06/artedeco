@@ -1,5 +1,5 @@
 /**
- * Servicios de CROMA.
+ * Servicios de Artedecó.
  *
  * Cada servicio agrupa trabajos que la gente busca de forma parecida, para que
  * cada página tenga contenido propio y útil (y no páginas casi iguales, que Google

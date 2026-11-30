@@ -1,6 +1,6 @@
 import { Dato } from "@/components/legal/Dato";
 import { CabeceraPagina } from "@/components/secciones/CabeceraPagina";
-import { site, urlAbsoluta } from "@/config/site";
+import { site } from "@/config/site";
 
 export const metadata = {
   title: "Aviso legal",
@@ -40,7 +40,7 @@ export default function AvisoLegal() {
 
             <h2>Objeto</h2>
             <p>
-              Este sitio web ({urlAbsoluta("/")}) informa sobre los servicios de {site.nombre} y facilita el contacto
+              Este sitio web ({site.dominioVisible}) informa sobre los servicios de {site.nombre} y facilita el contacto
               para solicitar presupuestos. El acceso a la web es gratuito y atribuye la condición de usuario.
             </p>
 

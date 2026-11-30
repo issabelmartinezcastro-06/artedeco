@@ -25,7 +25,9 @@ const urlProvisional = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const site = {
   /** Marca visible en toda la web [brief] */
-  nombre: "CROMA",
+  nombre: "Artedecó",
+  /** Dominio tal y como se lee (técnicamente es xn--artedec-r0a.com) [Isabel, 30/11/2026] */
+  dominioVisible: "artedecó.com",
   /** Nombre con el que la empresa sigue registrada y trabajando legalmente [brief] */
   nombreLegal: "Pinturas Juanra",
   /** Frase corta de marca */

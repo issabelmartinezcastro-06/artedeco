@@ -65,7 +65,7 @@ export function Cabecera() {
         Saltar al contenido
       </a>
       <div className="contenedor flex h-16 items-center justify-between md:h-20">
-        <Link href="/" aria-label="CROMA, ir al inicio" className="py-2">
+        <Link href="/" aria-label="Artedecó, ir al inicio" className="py-2">
           <Logotipo />
         </Link>
 

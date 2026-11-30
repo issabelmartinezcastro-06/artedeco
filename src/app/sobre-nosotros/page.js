@@ -7,7 +7,7 @@ import juanraRetrato from "@/assets/equipo/juanra-retrato.jpg";
 
 export const metadata = {
   title: "Sobre nosotros",
-  description: `Conoce a ${site.responsable.nombreCorto} y al equipo de CROMA, empresa de pintura, decoración y acabados en El Ejido y toda la provincia de Almería.`,
+  description: `Conoce a ${site.responsable.nombreCorto} y al equipo de ${site.nombre}, empresa de pintura, decoración y acabados en El Ejido y toda la provincia de Almería.`,
   alternates: { canonical: "/sobre-nosotros" },
 };
 
@@ -38,7 +38,7 @@ export default function SobreNosotros() {
         migas={[{ nombre: "Sobre nosotros", ruta: "/sobre-nosotros" }]}
         antetitulo="Sobre nosotros"
         titulo="Un oficio de muchos años, con una imagen nueva"
-        entradilla={`CROMA es la marca de pintura, decoración y acabados de ${nombreCorto}, pintor profesional en El Ejido.`}
+        entradilla={`${site.nombre} es la marca de pintura, decoración y acabados de ${nombreCorto}, pintor profesional en El Ejido.`}
       />
 
       <section className="py-16 md:py-24">
@@ -48,7 +48,7 @@ export default function SobreNosotros() {
               <div className="relative aspect-[4/5] overflow-hidden bg-niebla">
                 <Image
                   src={juanraRetrato}
-                  alt={`Retrato de ${nombreCorto}, pintor profesional y responsable de CROMA`}
+                  alt={`Retrato de ${nombreCorto}, pintor profesional y responsable de ${site.nombre}`}
                   fill
                   preload
                   placeholder="blur"
@@ -57,31 +57,32 @@ export default function SobreNosotros() {
                 />
               </div>
               <figcaption className="mt-3 text-sm text-pizarra">
-                {nombreCorto}, responsable de CROMA
+                {nombreCorto}, responsable de {site.nombre}
               </figcaption>
             </figure>
           </Aparecer>
 
           <div className="prosa lg:col-span-6 lg:col-start-7">
             <p className="text-xl leading-relaxed text-marino-900">
-              Detrás de CROMA está {nombreCorto}, pintor profesional con muchos años de experiencia en El Ejido.
+              Detrás de {site.nombre} está {nombreCorto}, pintor profesional con muchos años de experiencia en El Ejido.
             </p>
             <p>
               Durante todo este tiempo ha pintado viviendas, fachadas y locales, ha alisado paredes, ha colocado
-              papel pintado y ha restaurado madera. Ese trabajo diario es la base de CROMA.
+              papel pintado y ha restaurado madera. Ese trabajo diario es la base de {site.nombre}.
             </p>
             <p>
               Con base en El Ejido, trabajamos en toda la provincia de Almería, sin límite de desplazamiento.
             </p>
             <p>
-              Con CROMA damos un paso más: una empresa especializada en pintura, decoración, revestimientos y
+              Con {site.nombre} damos un paso más: una empresa especializada en pintura, decoración, revestimientos y
               acabados profesionales, con la misma forma de trabajar de siempre. Trato cercano, preparación
               cuidadosa de cada superficie y un acabado del que estar orgullosos.
             </p>
-            <h2>Por qué CROMA</h2>
+            <h2>Por qué {site.nombre}</h2>
             <p>
-              El croma es la intensidad de un color: lo que hace que un tono se vea limpio y vivo. Es lo que
-              buscamos en cada trabajo, ya sea un blanco perfecto en un salón o un acabado decorativo especial.
+              Artedecó une las dos palabras que definen nuestro trabajo: el arte de un oficio bien hecho y la
+              decoración que transforma un espacio. Un nombre con un guiño al art déco, el estilo de las líneas
+              limpias, la geometría y los acabados cuidados.
             </p>
           </div>
         </div>

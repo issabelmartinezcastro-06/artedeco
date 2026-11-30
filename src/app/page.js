@@ -17,8 +17,8 @@ import juanraTrabajando from "@/assets/equipo/juanra-trabajando.jpg";
 import brocha from "@/assets/hero/brocha-pintura-fondo-oscuro.jpg";
 
 export const metadata = {
-  // En la portada el título es absoluto (no usa la plantilla "%s | CROMA")
-  title: { absolute: "CROMA | Pintores en El Ejido y Almería · Pintura, decoración y acabados" },
+  // En la portada el título es absoluto (no usa la plantilla "%s | Artedecó")
+  title: { absolute: "Artedecó | Pintores en El Ejido y Almería · Pintura, decoración y acabados" },
   description:
     "Empresa de pintura y decoración en El Ejido, con servicio en toda la provincia de Almería. Pintura de viviendas y fachadas, alisado de paredes, quitar gotelé, papel pintado, madera e impermeabilización. Pide presupuesto.",
   alternates: { canonical: "/" },
@@ -304,7 +304,7 @@ export default function Inicio() {
             <div className="relative aspect-[3/4] overflow-hidden bg-marino-800">
               <Image
                 src={juanraTrabajando}
-                alt={`${site.responsable.nombreCorto}, pintor de CROMA, trabajando en una vivienda`}
+                alt={`${site.responsable.nombreCorto}, pintor de ${site.nombre}, trabajando en una vivienda`}
                 fill
                 placeholder="blur"
                 sizes="(min-width: 768px) 40vw, 90vw"
@@ -316,10 +316,10 @@ export default function Inicio() {
           <Aparecer className="md:col-span-6 md:col-start-7" retraso={0.1}>
             <p className="antetitulo">Quiénes somos</p>
             <h2 id="titulo-equipo" className="mt-4 text-4xl leading-tight md:text-5xl">
-              Detrás de CROMA hay un oficio de muchos años
+              Detrás de {site.nombre} hay un oficio de muchos años
             </h2>
             <p className="mt-6 leading-relaxed text-white/75">
-              CROMA nace del trabajo de {site.responsable.nombreCorto}, pintor profesional en El Ejido con muchos
+              {site.nombre} nace del trabajo de {site.responsable.nombreCorto}, pintor profesional en El Ejido con muchos
               años de experiencia en pintura, decoración y acabados. La misma forma de trabajar de siempre, ahora
               con una marca pensada para el cliente de hoy.
             </p>

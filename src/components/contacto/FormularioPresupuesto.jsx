@@ -91,7 +91,7 @@ export function FormularioPresupuesto({ servicios, whatsapp }) {
         body: JSON.stringify({
           access_key: ACCESS_KEY,
           subject: `Nueva solicitud de presupuesto · ${d.get("nombre")}`,
-          from_name: "Web CROMA",
+          from_name: "Web Artedecó",
           replyto: d.get("email") || undefined,
           Nombre: d.get("nombre"),
           Teléfono: d.get("telefono"),
