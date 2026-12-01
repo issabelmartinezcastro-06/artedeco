@@ -3,7 +3,7 @@ import { Aparecer } from "@/components/animacion/Aparecer";
 import { CabeceraPagina } from "@/components/secciones/CabeceraPagina";
 import { SeccionCta } from "@/components/secciones/SeccionCta";
 import { site } from "@/config/site";
-import juanraRetrato from "@/assets/equipo/juanra-retrato.jpg";
+import juanraRetrato from "@/assets/equipo/juanra-retrato.webp";
 
 export const metadata = {
   title: "Sobre nosotros",
