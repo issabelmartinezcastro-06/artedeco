@@ -131,8 +131,9 @@ export function CarruselApilado({ elementos, etiqueta }) {
     <div role="region" aria-roledescription="carrusel" aria-label={etiqueta} onKeyDown={alPulsarTecla}>
       <motion.ul
         ref={lista}
+        // isolate: los z-index de las tarjetas no salen del carrusel (si no, tapan el menú móvil)
         // pan-y: en el móvil se puede seguir bajando por la página con el dedo sobre las fotos
-        className="relative h-[22rem] cursor-grab touch-pan-y select-none active:cursor-grabbing sm:h-[27rem] lg:h-[31rem]"
+        className="relative isolate h-[22rem] cursor-grab touch-pan-y select-none active:cursor-grabbing sm:h-[27rem] lg:h-[31rem]"
         onPointerDown={() => {
           arrastrando.current = false;
           // Tocar el carrusel mientras se mueve lo detiene donde esté

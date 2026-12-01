@@ -23,12 +23,12 @@ function useContainerScrollContext() {
   return contexto;
 }
 
-export function ContainerScroll({ children, className, style, ref, ...props }) {
+export function ContainerScroll({ children, className, style, ref, muelle = MUELLE, ...props }) {
   const propio = React.useRef(null);
   const scrollRef = ref ?? propio;
   // 0 cuando el bloque llega arriba de la pantalla, 1 cuando termina
   const { scrollYProgress: scroll } = useScroll({ target: scrollRef, offset: ["start start", "end end"] });
-  const scrollYProgress = useSpring(scroll, MUELLE);
+  const scrollYProgress = useSpring(scroll, muelle);
   return (
     <ContainerScrollContext.Provider value={{ scrollYProgress }}>
       <div ref={scrollRef} className={cn("relative min-h-[120vh]", className)} style={style} {...props}>
