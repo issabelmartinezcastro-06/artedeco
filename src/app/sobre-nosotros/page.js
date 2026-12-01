@@ -45,13 +45,12 @@ export default function SobreNosotros() {
         <div className="contenedor grid gap-14 lg:grid-cols-12 lg:items-start">
           <Aparecer className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
             <figure>
-              <div className="relative aspect-[3/4] overflow-hidden bg-niebla">
+              <div className="relative aspect-[3/4]">
                 <Image
                   src={juanraRetrato}
                   alt={`Retrato de ${nombreCorto}, pintor profesional y titular de ${site.nombre}`}
                   fill
                   preload
-                  placeholder="blur"
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className="object-cover object-top"
                 />
