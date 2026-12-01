@@ -45,10 +45,10 @@ export default function SobreNosotros() {
         <div className="contenedor grid gap-14 lg:grid-cols-12 lg:items-start">
           <Aparecer className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
             <figure>
-              <div className="relative aspect-[4/5] overflow-hidden bg-niebla">
+              <div className="relative aspect-[3/4] overflow-hidden bg-niebla">
                 <Image
                   src={juanraRetrato}
-                  alt={`Retrato de ${nombreCorto}, pintor profesional y responsable de ${site.nombre}`}
+                  alt={`Retrato de ${nombreCorto}, pintor profesional y titular de ${site.nombre}`}
                   fill
                   preload
                   placeholder="blur"
@@ -57,7 +57,7 @@ export default function SobreNosotros() {
                 />
               </div>
               <figcaption className="mt-3 text-sm text-pizarra">
-                {nombreCorto}, responsable de {site.nombre}
+                {nombreCorto}, pintor profesional y titular de {site.nombre}
               </figcaption>
             </figure>
           </Aparecer>
