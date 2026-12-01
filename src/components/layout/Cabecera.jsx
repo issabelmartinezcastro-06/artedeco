@@ -5,10 +5,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
+import { MENSAJE_WHATSAPP } from "@/components/contacto/BotonesContacto";
 import { Logotipo } from "@/components/marca/Logotipo";
 import { buttonVariants } from "@/components/ui/button";
+import { enlaceWhatsApp } from "@/config/site";
 import { navegacion } from "@/content/navegacion";
 import { cn } from "@/lib/utils";
+
+// El botón de presupuesto abre WhatsApp con el mensaje escrito (sin número configurado, va al formulario)
+const presupuesto = enlaceWhatsApp(MENSAJE_WHATSAPP);
+const destinoPresupuesto = presupuesto
+  ? { href: presupuesto, target: "_blank", rel: "noopener noreferrer" }
+  : { href: "/presupuesto" };
 
 export function Cabecera() {
   const ruta = usePathname();
@@ -84,9 +92,9 @@ export function Cabecera() {
               {item.nombre}
             </Link>
           ))}
-          <Link href="/presupuesto" className={buttonVariants({ size: "lg", className: "px-4" })}>
+          <a {...destinoPresupuesto} className={buttonVariants({ size: "lg", className: "px-4" })}>
             Pedir presupuesto
-          </Link>
+          </a>
         </nav>
 
         <button
@@ -128,13 +136,13 @@ export function Cabecera() {
               ))}
             </ul>
             <div className="contenedor pb-28">
-              <Link
-                href="/presupuesto"
+              <a
+                {...destinoPresupuesto}
                 onClick={() => setAbierto(false)}
                 className={buttonVariants({ size: "xl", className: "w-full" })}
               >
                 Solicitar presupuesto
-              </Link>
+              </a>
             </div>
           </motion.nav>
         )}
