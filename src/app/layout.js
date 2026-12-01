@@ -3,7 +3,6 @@ import { Cabecera } from "@/components/layout/Cabecera";
 import { Pie } from "@/components/layout/Pie";
 import { SubirAlInicio } from "@/components/layout/SubirAlInicio";
 import { BarraContactoMovil } from "@/components/contacto/BarraContactoMovil";
-import { BotonesFlotantes } from "@/components/contacto/BotonesFlotantes";
 import { Analiticas } from "@/components/legal/Analiticas";
 import { site } from "@/config/site";
 import "./globals.css";
@@ -56,7 +55,6 @@ export default function RootLayout({ children }) {
         </main>
         <Pie />
         <BarraContactoMovil />
-        <BotonesFlotantes />
         <SubirAlInicio />
         <Analiticas />
       </body>
