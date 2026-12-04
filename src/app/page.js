@@ -4,6 +4,7 @@ import { ArrowRight, ClipboardCheck, MessagesSquare, Palette, ShieldCheck } from
 import { Aparecer } from "@/components/animacion/Aparecer";
 import { Parallax } from "@/components/animacion/Parallax";
 import { BotonesContacto } from "@/components/contacto/BotonesContacto";
+import { ProcesoTrabajo } from "@/components/secciones/ProcesoTrabajo";
 import { SeccionCta } from "@/components/secciones/SeccionCta";
 import { TarjetaServicio } from "@/components/secciones/TarjetaServicio";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -46,13 +47,6 @@ const compromisos = [
     titulo: "Trato directo",
     texto: "Hablas con quien hace el trabajo, desde el presupuesto hasta el último repaso.",
   },
-];
-
-const pasos = [
-  { titulo: "Nos cuentas tu idea", texto: "Por WhatsApp, por teléfono o con el formulario de presupuesto." },
-  { titulo: "Visita y presupuesto", texto: "Vemos el estado de las superficies y te damos un presupuesto detallado." },
-  { titulo: "Trabajo cuidado", texto: "Protegemos, preparamos y aplicamos el acabado acordado." },
-  { titulo: "Revisión final", texto: "Repasamos contigo el resultado y entregamos todo limpio." },
 ];
 
 const destacados = [
@@ -259,28 +253,7 @@ export default function Inicio() {
       </section>
 
       {/* PROCESO */}
-      <section aria-labelledby="titulo-proceso" className="py-20 md:py-28">
-        <div className="contenedor grid gap-14 lg:grid-cols-12">
-          <Aparecer className="lg:col-span-4">
-            <p className="antetitulo">Cómo trabajamos</p>
-            <h2 id="titulo-proceso" className="mt-4 text-4xl leading-tight text-marino-900 md:text-5xl">
-              Un proceso claro, sin sorpresas
-            </h2>
-            <p className="mt-5 text-pizarra">
-              Sabes en todo momento qué vamos a hacer, cuánto va a costar y cuándo estará terminado.
-            </p>
-          </Aparecer>
-          <ol className="grid gap-px bg-border sm:grid-cols-2 lg:col-span-8">
-            {pasos.map((p, i) => (
-              <Aparecer como="li" key={p.titulo} retraso={i * 0.06} className="bg-white p-7 md:p-9">
-                <span className="font-heading text-5xl text-dorado">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-5 font-sans text-lg font-semibold text-marino-900">{p.titulo}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-pizarra">{p.texto}</p>
-              </Aparecer>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <ProcesoTrabajo />
 
       {/* EQUIPO */}
       <section aria-labelledby="titulo-equipo" className="sobre-oscuro overflow-hidden bg-marino-900 text-white">

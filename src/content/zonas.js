@@ -22,10 +22,7 @@ export const zonas = [
     antetitulo: "Nuestra base · Almería",
     principal: true,
     pagina: true,
-    mapa: {
-      titulo: "Nuestra zona: el Poniente de Almería",
-      texto: "Nuestra base está en El Ejido y trabajamos en todo el Poniente de Almería. También nos desplazamos al resto de la provincia.",
-    },
+    // Sin mapa: ya está en la página de la provincia y aquí se repetía
     tituloSeo: "Pintores en El Ejido",
     metaDescripcion:
       "Empresa de pintura y decoración con base en El Ejido: pintura de viviendas, fachadas, alisado de paredes, papel pintado, madera e impermeabilización. Pide presupuesto.",

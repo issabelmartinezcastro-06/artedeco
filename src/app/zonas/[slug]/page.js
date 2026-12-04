@@ -7,7 +7,7 @@ import { BotonesContacto } from "@/components/contacto/BotonesContacto";
 import { CabeceraPagina } from "@/components/secciones/CabeceraPagina";
 import { MapaZona } from "@/components/ui/mapa-zona";
 import { SeccionCta } from "@/components/secciones/SeccionCta";
-import { TarjetaServicio } from "@/components/secciones/TarjetaServicio";
+import { IconoServicio } from "@/components/secciones/IconoServicio";
 import { servicios } from "@/content/servicios";
 import { trabajos } from "@/content/trabajos";
 import { obtenerZona, zonasConPagina } from "@/content/zonas";
@@ -97,15 +97,31 @@ export default async function PaginaZona({ params }) {
       )}
 
       <section aria-labelledby="titulo-servicios-zona" className="bg-piedra py-16 md:py-24">
-        <div className="contenedor">
-          <h2 id="titulo-servicios-zona" className="text-3xl text-marino-900 md:text-4xl">
-            Servicios en {zona.nombre}
-          </h2>
-          <ul className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {servicios.map((s) => (
-              <li key={s.slug}>
-                <TarjetaServicio servicio={s} />
-              </li>
+        <div className="contenedor grid gap-10 lg:grid-cols-12">
+          <Aparecer className="lg:col-span-4">
+            <p className="antetitulo">Servicios</p>
+            <h2 id="titulo-servicios-zona" className="mt-4 text-3xl leading-tight text-marino-900 md:text-4xl">
+              Qué hacemos en {zona.nombre}
+            </h2>
+          </Aparecer>
+          <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
+            {servicios.map((s, i) => (
+              <Aparecer como="li" key={s.slug} retraso={i * 0.05} className="border-b border-border">
+                <Link
+                  href={`/servicios/${s.slug}`}
+                  className="group flex items-center gap-4 py-5 text-marino-900 transition-colors hover:text-dorado-oscuro"
+                >
+                  <IconoServicio
+                    nombre={s.icono}
+                    className="size-6 shrink-0 text-dorado-oscuro transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                  />
+                  <span className="flex-1 font-sans font-semibold leading-snug">{s.nombre}</span>
+                  <ArrowRight
+                    className="size-4 shrink-0 -translate-x-1 opacity-40 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </Aparecer>
             ))}
           </ul>
         </div>
