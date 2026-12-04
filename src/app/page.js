@@ -6,6 +6,7 @@ import { Parallax } from "@/components/animacion/Parallax";
 import { BotonesContacto } from "@/components/contacto/BotonesContacto";
 import { ProcesoTrabajo } from "@/components/secciones/ProcesoTrabajo";
 import { SeccionCta } from "@/components/secciones/SeccionCta";
+import { Activable } from "@/components/secciones/Activable";
 import { TarjetaServicio } from "@/components/secciones/TarjetaServicio";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buttonVariants } from "@/components/ui/button";
@@ -182,12 +183,20 @@ export default function Inicio() {
         </h2>
         <ul className="contenedor grid gap-px py-4 sm:grid-cols-2 lg:grid-cols-4">
           {compromisos.map(({ icono: Icono, titulo, texto }, i) => (
-            <Aparecer como="li" key={titulo} retraso={i * 0.06} className="flex gap-4 px-1 py-6 lg:px-6">
-              <Icono className="mt-0.5 size-6 shrink-0 text-dorado-oscuro" strokeWidth={1.4} aria-hidden="true" />
-              <div>
-                <h3 className="font-sans text-[0.95rem] font-semibold text-marino-900">{titulo}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-pizarra">{texto}</p>
-              </div>
+            <Aparecer como="li" key={titulo} retraso={i * 0.06}>
+              <Activable className="group flex gap-4 px-1 py-6 lg:px-6">
+                <Icono
+                  className="mt-0.5 size-6 shrink-0 text-dorado-oscuro transition-[rotate,scale] duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-6 group-hover:scale-115 group-data-activa:-rotate-6 group-data-activa:scale-115"
+                  strokeWidth={1.4}
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 className="font-sans text-[0.95rem] font-semibold text-marino-900 transition-[color,translate] duration-500 group-hover:translate-x-1 group-hover:text-dorado-oscuro group-data-activa:translate-x-1 group-data-activa:text-dorado-oscuro">
+                    {titulo}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-pizarra">{texto}</p>
+                </div>
+              </Activable>
             </Aparecer>
           ))}
         </ul>
@@ -212,7 +221,7 @@ export default function Inicio() {
           <ul className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {servicios.map((s, i) => (
               <li key={s.slug}>
-                <TarjetaServicio servicio={s} numero={i + 1} conSombra />
+                <TarjetaServicio servicio={s} numero={i + 1} />
               </li>
             ))}
             <li className="flex flex-col justify-between bg-marino-900 p-7 text-white md:p-8">

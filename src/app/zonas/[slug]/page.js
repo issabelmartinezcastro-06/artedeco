@@ -7,6 +7,7 @@ import { BotonesContacto } from "@/components/contacto/BotonesContacto";
 import { CabeceraPagina } from "@/components/secciones/CabeceraPagina";
 import { MapaZona } from "@/components/ui/mapa-zona";
 import { SeccionCta } from "@/components/secciones/SeccionCta";
+import { EnlaceActivable } from "@/components/secciones/EnlaceActivable";
 import { IconoServicio } from "@/components/secciones/IconoServicio";
 import { servicios } from "@/content/servicios";
 import { trabajos } from "@/content/trabajos";
@@ -107,20 +108,20 @@ export default async function PaginaZona({ params }) {
           <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
             {servicios.map((s, i) => (
               <Aparecer como="li" key={s.slug} retraso={i * 0.05} className="border-b border-border">
-                <Link
+                <EnlaceActivable
                   href={`/servicios/${s.slug}`}
-                  className="group flex items-center gap-4 py-5 text-marino-900 transition-colors hover:text-dorado-oscuro"
+                  className="group flex h-full items-center gap-4 px-3 py-5 text-marino-900 transition-colors duration-300 hover:bg-marino-900 hover:text-white data-activa:bg-marino-900 data-activa:text-white"
                 >
                   <IconoServicio
                     nombre={s.icono}
-                    className="size-6 shrink-0 text-dorado-oscuro transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
+                    className="size-6 shrink-0 text-dorado-oscuro transition-[color,rotate,scale] duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-dorado-claro group-data-activa:-rotate-6 group-data-activa:scale-110 group-data-activa:text-dorado-claro"
                   />
                   <span className="flex-1 font-sans font-semibold leading-snug">{s.nombre}</span>
                   <ArrowRight
-                    className="size-4 shrink-0 -translate-x-1 opacity-40 transition-[translate,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                    className="size-4 shrink-0 -translate-x-1 opacity-40 transition-[translate,opacity,color] duration-300 group-hover:translate-x-0 group-hover:text-dorado-claro group-hover:opacity-100 group-data-activa:translate-x-0 group-data-activa:text-dorado-claro group-data-activa:opacity-100"
                     aria-hidden="true"
                   />
-                </Link>
+                </EnlaceActivable>
               </Aparecer>
             ))}
           </ul>

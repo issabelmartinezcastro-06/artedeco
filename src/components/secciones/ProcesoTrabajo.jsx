@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, ClipboardList, MessageCircle, PaintRoller, Sparkles } from "lucide-react";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import { LineaTiempo } from "./LineaTiempo";
 
 const pasos = [
   {
@@ -36,10 +36,7 @@ const suave = [0.22, 1, 0.36, 1];
  * El texto está en el HTML desde el principio (Google lo lee igual).
  */
 export function ProcesoTrabajo() {
-  const lista = useRef(null);
   const reducir = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: lista, offset: ["start 75%", "end 55%"] });
-  const progreso = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
   return (
     <section aria-labelledby="titulo-proceso" className="relative overflow-x-clip py-20 md:py-32">
@@ -101,84 +98,8 @@ export function ProcesoTrabajo() {
           </div>
         </div>
 
-        {/* Línea de tiempo */}
-        <ol ref={lista} className="relative lg:col-span-7">
-          {/* Carril gris y línea dorada que se pinta con el scroll */}
-          <div aria-hidden="true" className="absolute top-2 bottom-2 left-[1.6rem] w-px bg-border md:left-[2.1rem]" />
-          <motion.div
-            aria-hidden="true"
-            className="absolute top-2 bottom-2 left-[1.6rem] w-[3px] -translate-x-px origin-top rounded-full bg-gradient-to-b from-dorado-claro via-dorado to-dorado-oscuro md:left-[2.1rem]"
-            style={{ scaleY: reducir ? 1 : progreso }}
-          />
-
-          {pasos.map(({ icono: Icono, titulo, texto }, i) => (
-            <PasoProceso key={titulo} numero={i + 1} titulo={titulo} texto={texto} Icono={Icono} reducir={reducir} />
-          ))}
-        </ol>
+        <LineaTiempo pasos={pasos} className="lg:col-span-7" />
       </div>
     </section>
-  );
-}
-
-function PasoProceso({ numero, titulo, texto, Icono, reducir }) {
-  const num = String(numero).padStart(2, "0");
-  // Se activa cuando el paso llega a la mitad de la pantalla, más o menos donde va la línea
-  const vista = { once: true, margin: "0px 0px -45% 0px" };
-
-  return (
-    <motion.li
-      className="group relative grid grid-cols-[3.2rem_1fr] gap-5 pb-14 last:pb-0 md:grid-cols-[4.2rem_1fr] md:gap-8 md:pb-20"
-      initial={reducir ? false : "oculto"}
-      whileInView="visible"
-      viewport={vista}
-    >
-      {/* Nodo de la línea: se rellena de dorado al llegar */}
-      <div className="relative z-10 flex justify-center pt-1">
-        <motion.span
-          className="flex size-[3.2rem] items-center justify-center rounded-full border border-border bg-white text-pizarra shadow-sm md:size-[4.2rem]"
-          variants={{
-            oculto: { scale: 0.7 },
-            visible: {
-              scale: 1,
-              backgroundColor: "#0e1b2c",
-              borderColor: "#b8975a",
-              color: "#d4bb8a",
-              transition: { duration: 0.6, ease: suave },
-            },
-          }}
-        >
-          <Icono className="size-5 md:size-6" strokeWidth={1.5} aria-hidden="true" />
-        </motion.span>
-      </div>
-
-      <div className="relative">
-        {/* Número grande: contorno que se llena de pintura de abajo arriba */}
-        <div aria-hidden="true" className="relative inline-block font-heading text-7xl leading-none md:text-8xl">
-          <span className="text-transparent [-webkit-text-stroke:1px_var(--color-dorado)]">{num}</span>
-          <motion.span
-            className="absolute inset-0 text-dorado"
-            variants={{
-              oculto: { clipPath: "inset(100% 0 0 0)" },
-              visible: { clipPath: "inset(0% 0 0 0)", transition: { duration: 0.9, delay: 0.15, ease: suave } },
-            }}
-          >
-            {num}
-          </motion.span>
-        </div>
-
-        <motion.div
-          variants={{
-            oculto: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.25, ease: suave } },
-          }}
-        >
-          <h3 className="mt-3 text-3xl leading-tight text-marino-900 md:text-4xl">
-            <span className="sr-only">Paso {numero}: </span>
-            {titulo}
-          </h3>
-          <p className="mt-3 max-w-md leading-relaxed text-pizarra">{texto}</p>
-        </motion.div>
-      </div>
-    </motion.li>
   );
 }

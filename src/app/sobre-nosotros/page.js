@@ -96,15 +96,15 @@ export default function SobreNosotros() {
           </h2>
           <ul className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
             {valores.map((v, i) => (
-              <Aparecer como="li" key={v.titulo} retraso={i * 0.08} className="relative hover:z-10">
+              <Aparecer como="li" key={v.titulo} retraso={i * 0.08} className="relative hover:z-10 has-[[data-activa]]:z-10">
                 <TarjetaRelieve>
-                  <span aria-hidden="true" className="font-heading text-lg text-pizarra/60 transition-colors group-hover:text-dorado-claro">
+                  <span aria-hidden="true" className="font-heading text-lg text-pizarra/60 transition-colors duration-500 group-hover:text-dorado-claro group-data-activa:text-dorado-claro">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-6 text-2xl text-marino-900 transition-[color,translate] duration-500 group-hover:translate-x-1 group-hover:text-white">
+                  <h3 className="mt-6 text-2xl text-marino-900 transition-[color,translate] duration-500 group-hover:translate-x-1 group-hover:text-white group-data-activa:translate-x-1 group-data-activa:text-white">
                     {v.titulo}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-pizarra transition-colors duration-500 group-hover:text-white/70">
+                  <p className="mt-3 text-sm leading-relaxed text-pizarra transition-colors duration-500 group-hover:text-white/70 group-data-activa:text-white/70">
                     {v.texto}
                   </p>
                 </TarjetaRelieve>

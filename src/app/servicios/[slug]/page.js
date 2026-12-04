@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { Aparecer } from "@/components/animacion/Aparecer";
 import { BotonesContacto } from "@/components/contacto/BotonesContacto";
+import { Activable } from "@/components/secciones/Activable";
 import { CabeceraPagina } from "@/components/secciones/CabeceraPagina";
 import { SeccionCta } from "@/components/secciones/SeccionCta";
-import { TarjetaRelieve } from "@/components/secciones/TarjetaRelieve";
+import { LineaTiempo } from "@/components/secciones/LineaTiempo";
 import { TarjetaServicio } from "@/components/secciones/TarjetaServicio";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/config/site";
@@ -81,19 +82,16 @@ export default async function PaginaServicio({ params }) {
             </div>
 
             <h2 className="mt-14 text-3xl text-marino-900 md:text-4xl">Qué incluye</h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-x-3 sm:grid-cols-2">
               {servicio.incluye.map((item, i) => (
-                <Aparecer
-                  como="li"
-                  key={item}
-                  retraso={i * 0.04}
-                  className="group flex gap-3 border-b border-border pb-3 text-[0.95rem] text-pizarra transition-colors hover:border-dorado hover:text-marino-900"
-                >
-                  <Check
-                    className="mt-0.5 size-4 shrink-0 text-dorado-oscuro transition-transform duration-300 group-hover:scale-125"
-                    aria-hidden="true"
-                  />
-                  {item}
+                <Aparecer como="li" key={item} retraso={i * 0.04} className="border-b border-border">
+                  <Activable className="group flex h-full gap-3 px-3 py-3 text-[0.95rem] text-pizarra transition-colors duration-300 hover:bg-marino-900 hover:text-white data-activa:bg-marino-900 data-activa:text-white">
+                    <Check
+                      className="mt-0.5 size-4 shrink-0 text-dorado-oscuro transition-[color,scale] duration-300 group-hover:scale-125 group-hover:text-dorado-claro group-data-activa:scale-125 group-data-activa:text-dorado-claro"
+                      aria-hidden="true"
+                    />
+                    {item}
+                  </Activable>
                 </Aparecer>
               ))}
             </ul>
@@ -141,28 +139,19 @@ export default async function PaginaServicio({ params }) {
       </section>
 
       <section aria-labelledby="titulo-proceso" className="bg-piedra py-16 md:py-24">
-        <div className="contenedor">
-          <p className="antetitulo">Paso a paso</p>
-          <h2 id="titulo-proceso" className="mt-4 text-3xl text-marino-900 md:text-4xl">
-            Cómo lo hacemos
-          </h2>
-          <ol className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {servicio.proceso.map((p, i) => (
-              <Aparecer como="li" key={p.titulo} retraso={i * 0.08} className="relative hover:z-10">
-                <TarjetaRelieve className="md:p-7">
-                  <span className="inline-block font-heading text-4xl text-dorado transition-[color,scale] duration-500 group-hover:scale-110 group-hover:text-dorado-claro">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-4 font-sans text-base font-semibold text-marino-900 transition-colors duration-500 group-hover:text-white">
-                    {p.titulo}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-pizarra transition-colors duration-500 group-hover:text-white/70">
-                    {p.texto}
-                  </p>
-                </TarjetaRelieve>
-              </Aparecer>
-            ))}
-          </ol>
+        <div className="contenedor grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <Aparecer className="lg:sticky lg:top-32">
+              <p className="antetitulo">Paso a paso</p>
+              <h2 id="titulo-proceso" className="mt-4 text-3xl text-marino-900 md:text-4xl">
+                Cómo lo hacemos
+              </h2>
+              <p className="mt-5 max-w-md leading-relaxed text-pizarra">
+                Los mismos pasos en cada trabajo, siempre en el mismo orden: sabes en todo momento qué viene después.
+              </p>
+            </Aparecer>
+          </div>
+          <LineaTiempo pasos={servicio.proceso} compacta className="lg:col-span-7" />
         </div>
       </section>
 
@@ -201,7 +190,7 @@ export default async function PaginaServicio({ params }) {
             <ul className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-2">
               {relacionados.map((s) => (
                 <li key={s.slug}>
-                  <TarjetaServicio servicio={s} conSombra />
+                  <TarjetaServicio servicio={s} />
                 </li>
               ))}
             </ul>
