@@ -79,7 +79,7 @@ export default function SobreNosotros() {
             </p>
             <h2>Por qué {site.nombre}</h2>
             <p>
-              Artedecó une las dos palabras que definen nuestro trabajo: el arte de un oficio bien hecho y la
+              Artedecco une las dos palabras que definen nuestro trabajo: el arte de un oficio bien hecho y la
               decoración que transforma un espacio. Un nombre con un guiño al art déco, el estilo de las líneas
               limpias, la geometría y los acabados cuidados.
             </p>

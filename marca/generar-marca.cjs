@@ -46,13 +46,13 @@ const doc = (vb, w, h, cuerpo, fondo) => {
 
 function composicion(tipo, oscuro) {
   const fondo = oscuro ? M : W, color = oscuro ? W : M;
-  const nombre = texto("ARTEDECÓ", color, D);
+  const nombre = texto("ARTEDECCO", color, D);
   if (tipo === "icono") return { vb: [-14, -27, 240, 240], cuerpo: carta(oscuro, fondo) };
-  if (tipo === "horizontal") return { vb: [-6, -20, 906, 228], cuerpo: carta(oscuro, fondo) + `<g transform="translate(232 62) scale(0.8)">${nombre.svg}</g>` };
+  if (tipo === "horizontal") return { vb: [-6, -20, 972, 228], cuerpo: carta(oscuro, fondo) + `<g transform="translate(232 62) scale(0.8)">${nombre.svg}</g>` };
   const desc = texto("PINTURA Y DECORACIÓN", color, color, { hueco: 52, espacio: 60, grosor: 11 });
   const anchoNombre = nombre.ancho * 0.8;
   const escalaDesc = anchoNombre / desc.ancho;
-  if (tipo === "horizontal-descripcion") return { vb: [-6, -20, 906, 228], cuerpo: carta(oscuro, fondo) + `<g transform="translate(232 40) scale(0.8)">${nombre.svg}</g><g transform="translate(232 150) scale(${escalaDesc})">${desc.svg}</g>` };
+  if (tipo === "horizontal-descripcion") return { vb: [-6, -20, 972, 228], cuerpo: carta(oscuro, fondo) + `<g transform="translate(232 40) scale(0.8)">${nombre.svg}</g><g transform="translate(232 150) scale(${escalaDesc})">${desc.svg}</g>` };
   // vertical (tarjeta): icono arriba, nombre y descripción debajo
   return { vb: [-50, -40, anchoNombre + 100, 450], cuerpo: `<g transform="translate(${anchoNombre / 2 - 106.5} 0)">${carta(oscuro, fondo)}</g><g transform="translate(0 250) scale(0.8)">${nombre.svg}</g><g transform="translate(0 362) scale(${escalaDesc})">${desc.svg}</g>` };
 }
@@ -99,7 +99,7 @@ const png = (svg) => sharp(Buffer.from(svg)).ensureAlpha().png();
   const alto = vh * 1.2, ancho = (alto * 1200) / 630;
   await png(doc([vx - (ancho - vw) / 2, vy - (alto - vh) / 2, ancho, alto], 1200, 630, vertical.cuerpo, M))
     .toFile(path.join(RAIZ, "src/app/opengraph-image.png"));
-  fs.writeFileSync(path.join(RAIZ, "src/app/opengraph-image.alt.txt"), "Artedecó, pintura y decoración");
+  fs.writeFileSync(path.join(RAIZ, "src/app/opengraph-image.alt.txt"), "Artedecco, pintura y decoración");
   // Logo para los datos estructurados de Google (sobre blanco)
   const claro = composicion("icono", false);
   await png(doc(claro.vb, 600, 600, claro.cuerpo, W)).toFile(path.join(RAIZ, "public/logo-artedeco.png"));

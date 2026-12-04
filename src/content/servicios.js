@@ -1,5 +1,5 @@
 /**
- * Servicios de Artedecó.
+ * Servicios de Artedecco.
  *
  * Cada servicio agrupa trabajos que la gente busca de forma parecida, para que
  * cada página tenga contenido propio y útil (y no páginas casi iguales, que Google
@@ -203,7 +203,7 @@ export const servicios = [
     nombre: "Barnizado, lacado y tratamiento de madera",
     nombreCorto: "Madera",
     icono: "TreePine",
-    tituloSeo: "Barnizado, lacado y tratamiento de madera en El Ejido",
+    tituloSeo: "Barnizado y lacado de madera en El Ejido",
     metaDescripcion:
       "Barnizado, lacado, restauración y protección de puertas, muebles, vigas y madera exterior en El Ejido y Almería.",
     resumen:
@@ -246,7 +246,7 @@ export const servicios = [
     nombre: "Impermeabilización de terrazas y cubiertas",
     nombreCorto: "Impermeabilización",
     icono: "Umbrella",
-    tituloSeo: "Impermeabilización de terrazas y cubiertas en El Ejido",
+    tituloSeo: "Impermeabilizar terrazas y cubiertas en El Ejido",
     metaDescripcion:
       "Impermeabilizamos terrazas, azoteas y cubiertas con caucho y otros sistemas en El Ejido y Almería para evitar filtraciones y goteras.",
     resumen:

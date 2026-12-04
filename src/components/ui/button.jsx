@@ -17,7 +17,7 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
-        // Variantes de marca Artedecó
+        // Variantes de marca Artedecco
         dorado: "bg-dorado text-marino-950 hover:bg-dorado-claro",
         claro: "bg-white text-marino-900 hover:bg-piedra",
         "contorno-claro": "border-white/35 text-white hover:bg-white/10",

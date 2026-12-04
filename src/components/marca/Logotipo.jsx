@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Logotipo de Artedecó: carta de colores abierta (propuesta 4C) + nombre.
+ * Logotipo de Artedecco: carta de colores abierta (propuesta 4C) + nombre.
  *
  * Todo está dibujado en SVG, incluidas las letras: no depende de ninguna tipografía.
  * Los mismos trazos se usan en marca/generar-marca.cjs (favicon y archivos para imprimir).
@@ -28,7 +28,7 @@ const LETRAS = {
   O: [100, "M50,5 A45,45 0 1 1 49.9,5 Z"],
 };
 
-const NOMBRE = ["A", "R", "T", "E", "D", "E", "C", "O"].reduce(
+const NOMBRE = ["A", "R", "T", "E", "D", "E", "C", "C", "O"].reduce(
   (lista, letra) => {
     const [ancho, trazo] = LETRAS[letra];
     lista.piezas.push({ letra, ancho, trazo, x: lista.x });
@@ -65,7 +65,7 @@ export function Logotipo({ className, claro = false }) {
 
   return (
     // Decorativo para lectores de pantalla: quien lo usa pone el nombre accesible
-    <svg viewBox="14 0 866 188" className={cn("h-9 w-auto max-w-full md:h-8 lg:h-10", className)} role="img" aria-label="Artedecó">
+    <svg viewBox="14 0 948 188" className={cn("h-9 w-auto max-w-full md:h-8 lg:h-10", className)} role="img" aria-label="Artedecco">
       <CartaDeColores colores={colores} />
       <g transform="translate(232 62) scale(0.8)">
         {NOMBRE.map(({ letra, ancho, trazo, x }, i) => (
@@ -79,7 +79,6 @@ export function Logotipo({ className, claro = false }) {
                 strokeLinejoin={letra === "A" ? "bevel" : "miter"}
               />
             </svg>
-            {i === NOMBRE.length - 1 && <path d="M44,-12 L66,-38 H84 L56,-12 Z" fill={DORADO} />}
           </g>
         ))}
       </g>

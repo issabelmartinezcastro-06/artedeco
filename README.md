@@ -1,6 +1,6 @@
-# Artedecó — web de pintura, decoración y acabados
+# Artedecco — web de pintura, decoración y acabados
 
-Web de Artedecó (artedecco.com), marca comercial de Pinturas Juanra (El Ejido, Almería).
+Web de Artedecco (artedecco.com), marca comercial de Pinturas Juanra (El Ejido, Almería).
 
 Next.js 16 (App Router) · React 19 · JavaScript · Tailwind CSS 4 · shadcn/ui (Base UI) · Lucide · GSAP · Motion.
 
@@ -37,9 +37,9 @@ Regla: **no inventar datos**. Lo que no esté confirmado se deja en `null` y la 
 4. Alta del dominio en Google Search Console y envío de `/sitemap.xml`.
 5. Valida los datos estructurados en https://search.google.com/test/rich-results
 
-## SEO: Artedecó y Pinturas Juanra
+## SEO: Artedecco y Pinturas Juanra
 
-- La marca visible es Artedecó. El pie de página indica que Artedecó es una marca comercial de Pinturas Juanra (dato legal real).
+- La marca visible es Artedecco. El pie de página indica que Artedecco es una marca comercial de Pinturas Juanra (dato legal real).
 - Los datos estructurados (`src/lib/datos-estructurados.js`) usan `legalName` y `alternateName` con "Pinturas Juanra".
 - No se usa "antes conocido como…" hasta que se decida cómo comunicar el cambio de marca.
 - No hay reseñas ni valoraciones en los datos estructurados.
