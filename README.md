@@ -1,6 +1,6 @@
 # Artedecó — web de pintura, decoración y acabados
 
-Web de Artedecó (artedecó.com), marca comercial de Pinturas Juanra (El Ejido, Almería).
+Web de Artedecó (artedecco.com), marca comercial de Pinturas Juanra (El Ejido, Almería).
 
 Next.js 16 (App Router) · React 19 · JavaScript · Tailwind CSS 4 · shadcn/ui (Base UI) · Lucide · GSAP · Motion.
 
@@ -30,7 +30,7 @@ Regla: **no inventar datos**. Lo que no esté confirmado se deja en `null` y la 
 
 ## Antes de publicar con dominio
 
-1. En Vercel → Settings → Environment Variables, añade `NEXT_PUBLIC_SITE_URL` con el dominio definitivo: `https://xn--artedec-r0a.com` (es artedecó.com escrito en punycode, el formato que entienden los navegadores y Google; sin barra final) y vuelve a desplegar.
+1. En Vercel → Settings → Environment Variables, añade `NEXT_PUBLIC_SITE_URL` con el dominio definitivo: `https://artedecco.com` (sin barra final) y vuelve a desplegar.
    Mientras no exista, todas las páginas llevan `noindex` y no se publica el sitemap, para que Google no indexe la dirección provisional de vercel.app.
 2. Completa en `src/config/site.js` los datos marcados como `[PENDIENTE]` (NIF, domicilio fiscal, horario…).
 3. Revisa los textos legales (aviso legal, privacidad, cookies) con un asesor.
