@@ -6,6 +6,7 @@ import { Aparecer } from "@/components/animacion/Aparecer";
 import { BotonesContacto } from "@/components/contacto/BotonesContacto";
 import { CabeceraPagina } from "@/components/secciones/CabeceraPagina";
 import { SeccionCta } from "@/components/secciones/SeccionCta";
+import { TarjetaRelieve } from "@/components/secciones/TarjetaRelieve";
 import { TarjetaServicio } from "@/components/secciones/TarjetaServicio";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/config/site";
@@ -81,11 +82,19 @@ export default async function PaginaServicio({ params }) {
 
             <h2 className="mt-14 text-3xl text-marino-900 md:text-4xl">Qué incluye</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {servicio.incluye.map((item) => (
-                <li key={item} className="flex gap-3 border-b border-border pb-3 text-[0.95rem] text-pizarra">
-                  <Check className="mt-0.5 size-4 shrink-0 text-dorado-oscuro" aria-hidden="true" />
+              {servicio.incluye.map((item, i) => (
+                <Aparecer
+                  como="li"
+                  key={item}
+                  retraso={i * 0.04}
+                  className="group flex gap-3 border-b border-border pb-3 text-[0.95rem] text-pizarra transition-colors hover:border-dorado hover:text-marino-900"
+                >
+                  <Check
+                    className="mt-0.5 size-4 shrink-0 text-dorado-oscuro transition-transform duration-300 group-hover:scale-125"
+                    aria-hidden="true"
+                  />
                   {item}
-                </li>
+                </Aparecer>
               ))}
             </ul>
 
@@ -102,7 +111,7 @@ export default async function PaginaServicio({ params }) {
               {fotos.length > 0 ? (
                 <div className="grid gap-3">
                   {fotos.slice(0, 2).map((f, i) => (
-                    <figure key={f.titulo}>
+                    <figure key={f.titulo} className="group">
                       <div className="relative overflow-hidden bg-niebla">
                         <Image
                           src={f.imagen}
@@ -110,7 +119,7 @@ export default async function PaginaServicio({ params }) {
                           placeholder="blur"
                           preload={i === 0}
                           sizes="(min-width: 1024px) 40vw, 100vw"
-                          className="h-auto max-h-[70vh] w-full object-cover"
+                          className="h-auto max-h-[70vh] w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
                         />
                       </div>
                       <figcaption className="mt-2 text-xs text-pizarra">{f.titulo}</figcaption>
@@ -139,10 +148,18 @@ export default async function PaginaServicio({ params }) {
           </h2>
           <ol className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
             {servicio.proceso.map((p, i) => (
-              <Aparecer como="li" key={p.titulo} retraso={i * 0.06} className="bg-white p-7">
-                <span className="font-heading text-4xl text-dorado">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-4 font-sans text-base font-semibold text-marino-900">{p.titulo}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-pizarra">{p.texto}</p>
+              <Aparecer como="li" key={p.titulo} retraso={i * 0.08} className="relative hover:z-10">
+                <TarjetaRelieve className="md:p-7">
+                  <span className="inline-block font-heading text-4xl text-dorado transition-[color,scale] duration-500 group-hover:scale-110 group-hover:text-dorado-claro">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-4 font-sans text-base font-semibold text-marino-900 transition-colors duration-500 group-hover:text-white">
+                    {p.titulo}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-pizarra transition-colors duration-500 group-hover:text-white/70">
+                    {p.texto}
+                  </p>
+                </TarjetaRelieve>
               </Aparecer>
             ))}
           </ol>
@@ -159,13 +176,15 @@ export default async function PaginaServicio({ params }) {
             <div className="mt-8 divide-y divide-border border-y border-border">
               {servicio.preguntas.map((p) => (
                 <details key={p.pregunta} className="group py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold text-marino-900">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold text-marino-900 transition-colors hover:text-dorado-oscuro">
                     {p.pregunta}
                     <span aria-hidden="true" className="text-2xl leading-none text-dorado transition-transform group-open:rotate-45">
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 text-pizarra">{p.respuesta}</p>
+                  <p className="mt-3 text-pizarra group-open:animate-in group-open:fade-in group-open:slide-in-from-top-1 group-open:duration-500">
+                    {p.respuesta}
+                  </p>
                 </details>
               ))}
             </div>
@@ -182,7 +201,7 @@ export default async function PaginaServicio({ params }) {
             <ul className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-2">
               {relacionados.map((s) => (
                 <li key={s.slug}>
-                  <TarjetaServicio servicio={s} />
+                  <TarjetaServicio servicio={s} conSombra />
                 </li>
               ))}
             </ul>

@@ -24,7 +24,7 @@ export default function Servicios() {
           <ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {servicios.map((s, i) => (
               <li key={s.slug}>
-                <TarjetaServicio servicio={s} numero={i + 1} />
+                <TarjetaServicio servicio={s} numero={i + 1} conSombra />
               </li>
             ))}
           </ul>

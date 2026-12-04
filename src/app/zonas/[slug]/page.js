@@ -117,7 +117,7 @@ export default async function PaginaZona({ params }) {
                   />
                   <span className="flex-1 font-sans font-semibold leading-snug">{s.nombre}</span>
                   <ArrowRight
-                    className="size-4 shrink-0 -translate-x-1 opacity-40 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                    className="size-4 shrink-0 -translate-x-1 opacity-40 transition-[translate,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100"
                     aria-hidden="true"
                   />
                 </Link>

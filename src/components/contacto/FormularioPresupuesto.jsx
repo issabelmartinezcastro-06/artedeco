@@ -28,8 +28,16 @@ const elemento = {
 function Campo({ id, etiqueta, obligatorio, como = "input", className, children, ...props }) {
   const Etiqueta = como;
   return (
-    <motion.label variants={elemento} htmlFor={id} className={cn("group relative block", className)}>
-      <span className="text-xs font-semibold tracking-[0.16em] text-pizarra uppercase transition-colors group-focus-within:text-dorado-oscuro">
+    <motion.label
+      variants={elemento}
+      htmlFor={id}
+      // Fondo suave al pasar el ratón y al escribir: el campo activo se distingue del resto
+      className={cn(
+        "group relative -mx-3 block rounded-t-sm px-3 pt-3 transition-colors duration-300 hover:bg-piedra/60 focus-within:bg-piedra",
+        className
+      )}
+    >
+      <span className="inline-block text-xs font-semibold tracking-[0.16em] text-pizarra uppercase transition-[color,translate] duration-300 group-focus-within:translate-x-1 group-focus-within:text-dorado-oscuro">
         {etiqueta}
         {obligatorio && <span className="text-dorado-oscuro"> *</span>}
       </span>
@@ -37,7 +45,7 @@ function Campo({ id, etiqueta, obligatorio, como = "input", className, children,
         id={id}
         name={id}
         required={obligatorio}
-        className="peer mt-2 block w-full border-0 border-b border-input bg-transparent px-0 py-3 text-base text-marino-900 placeholder:text-pizarra/50 focus:ring-0 focus:outline-none"
+        className="peer mt-2 block w-full border-0 border-b border-input bg-transparent px-0 py-3 text-base text-marino-900 transition-colors placeholder:text-pizarra/50 group-hover:border-pizarra/60 focus:ring-0 focus:outline-none"
         {...props}
       >
         {children}
@@ -45,7 +53,7 @@ function Campo({ id, etiqueta, obligatorio, como = "input", className, children,
       {/* Línea dorada que crece al escribir en el campo */}
       <span
         aria-hidden="true"
-        className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-dorado transition-transform duration-500 ease-out peer-focus:scale-x-100"
+        className="absolute bottom-0 left-3 h-[2px] w-[calc(100%-1.5rem)] origin-left scale-x-0 bg-dorado transition-transform duration-500 ease-out peer-focus:scale-x-100"
       />
     </motion.label>
   );
@@ -114,7 +122,22 @@ export function FormularioPresupuesto({ servicios, whatsapp }) {
   }
 
   return (
-    <div className="relative">
+    <motion.div
+      initial={reducir ? false : { opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className="relative overflow-hidden bg-white p-7 shadow-[0_0_40px_6px_rgb(10_20_32/0.08),0_26px_40px_-14px_rgb(10_20_32/0.22)] ring-1 ring-border md:p-10"
+    >
+      {/* Filete dorado que se dibuja al aparecer el formulario */}
+      <motion.span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[3px] origin-left bg-dorado"
+        initial={reducir ? false : { scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      />
       <AnimatePresence mode="wait" initial={false}>
         {estado === "enviado" ? (
           <motion.div
@@ -124,7 +147,7 @@ export function FormularioPresupuesto({ servicios, whatsapp }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col items-start bg-piedra p-8 md:p-12"
+            className="flex flex-col items-start py-4"
           >
             <svg viewBox="0 0 52 52" className="size-16 text-dorado" aria-hidden="true">
               <motion.circle
@@ -156,7 +179,8 @@ export function FormularioPresupuesto({ servicios, whatsapp }) {
             onSubmit={enviar}
             variants={contenedor}
             initial={reducir ? "visible" : "oculto"}
-            animate="visible"
+            whileInView="visible"
+            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             exit={{ opacity: 0 }}
             className="grid gap-8"
           >
@@ -165,10 +189,17 @@ export function FormularioPresupuesto({ servicios, whatsapp }) {
               <Campo id="telefono" etiqueta="Teléfono" obligatorio type="tel" inputMode="tel" autoComplete="tel" />
             </div>
             <div className="grid gap-8 sm:grid-cols-2">
-              <Campo id="email" etiqueta="Correo electrónico" type="email" autoComplete="email" placeholder="Opcional" />
+              <Campo
+                id="email"
+                etiqueta="Correo electrónico"
+                type="email"
+                autoComplete="email"
+                spellCheck={false}
+                placeholder="Opcional, p. ej.: nombre@correo.com…"
+              />
               <Campo id="localidad" etiqueta="Localidad" autoComplete="address-level2" placeholder="Ej.: El Ejido" />
             </div>
-            <Campo id="servicio" etiqueta="Tipo de trabajo" como="select" defaultValue="" className="[&_select]:appearance-none">
+            <Campo id="servicio" etiqueta="Tipo de trabajo" como="select" defaultValue="" className="[&_option]:bg-white [&_option]:text-marino-900 [&_select]:appearance-none [&_select]:text-marino-900">
               <option value="">Selecciona una opción</option>
               {servicios.map((s) => (
                 <option key={s}>{s}</option>
@@ -205,8 +236,16 @@ export function FormularioPresupuesto({ servicios, whatsapp }) {
                 disabled={estado === "enviando"}
                 whileHover={reducir ? undefined : { y: -2 }}
                 whileTap={reducir ? undefined : { scale: 0.97 }}
-                className={buttonVariants({ size: "xl", className: "group min-w-56 disabled:opacity-70" })}
+                className={buttonVariants({
+                  size: "xl",
+                  className: "group relative min-w-56 overflow-hidden disabled:opacity-70",
+                })}
               >
+                {/* Brillo que cruza el botón al pasar el ratón */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/20 transition-transform duration-700 ease-out group-hover:translate-x-[450%] motion-reduce:hidden"
+                />
                 {estado === "enviando" ? (
                   <>
                     <LoaderCircle className="animate-spin" aria-hidden="true" />
@@ -254,6 +293,6 @@ export function FormularioPresupuesto({ servicios, whatsapp }) {
           </motion.form>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }

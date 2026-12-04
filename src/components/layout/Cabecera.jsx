@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -22,6 +22,8 @@ export function Cabecera() {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
   const [conScroll, setConScroll] = useState(false);
+  const menu = useRef(null);
+  const botonMenu = useRef(null);
 
   // Fondo sólido al hacer scroll
   useEffect(() => {
@@ -38,14 +40,21 @@ export function Cabecera() {
     setAbierto(false);
   }
 
-  // Bloquear el scroll del fondo y cerrar con Escape cuando el menú está abierto
+  // Con el menú abierto: bloquear el scroll del fondo, llevar el foco al primer enlace y cerrar con Escape
+  // (al cerrar con Escape, el foco vuelve al botón del menú)
   useEffect(() => {
     if (!abierto) return;
     const anterior = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const alTeclear = (e) => e.key === "Escape" && setAbierto(false);
+    const fotograma = requestAnimationFrame(() => menu.current?.querySelector("a")?.focus());
+    const alTeclear = (e) => {
+      if (e.key !== "Escape") return;
+      setAbierto(false);
+      botonMenu.current?.focus();
+    };
     window.addEventListener("keydown", alTeclear);
     return () => {
+      cancelAnimationFrame(fotograma);
       document.body.style.overflow = anterior;
       window.removeEventListener("keydown", alTeclear);
     };
@@ -77,7 +86,7 @@ export function Cabecera() {
           <Logotipo />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-4 md:flex lg:gap-8">
+        <nav aria-label="Principal" className="hidden items-center gap-6 lg:flex xl:gap-8">
           {navegacion.map((item) => (
             <Link
               key={item.ruta}
@@ -98,8 +107,9 @@ export function Cabecera() {
         </nav>
 
         <button
+          ref={botonMenu}
           type="button"
-          className="-mr-2 inline-flex size-11 items-center justify-center rounded-md text-marino-900 md:hidden"
+          className="-mr-2 inline-flex size-11 items-center justify-center rounded-md text-marino-900 lg:hidden"
           aria-expanded={abierto}
           aria-controls="menu-movil"
           aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
@@ -112,13 +122,14 @@ export function Cabecera() {
       <AnimatePresence>
         {abierto && (
           <motion.nav
+            ref={menu}
             id="menu-movil"
             aria-label="Principal"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-white md:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto overscroll-contain bg-white md:top-20 lg:hidden"
           >
             <ul className="contenedor flex flex-col py-6">
               {navegacion.map((item) => (

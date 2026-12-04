@@ -66,7 +66,7 @@ function useAncho() {
   return [ref, ancho];
 }
 
-const animacion = "transition-all duration-300 ease-[cubic-bezier(.22,.8,.24,1)] motion-reduce:transition-none";
+const animacion = "transition-[transform,opacity,filter,fill-opacity,stroke-width,font-size] duration-300 ease-[cubic-bezier(.22,.8,.24,1)] motion-reduce:transition-none";
 const aparecer = "animate-in fade-in duration-700 motion-reduce:animate-none";
 
 /** La región señalada se eleva, crece y proyecta sombra */

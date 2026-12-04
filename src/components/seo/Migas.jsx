@@ -7,12 +7,13 @@ import { esquemaMigas } from "@/lib/datos-estructurados";
  * Migas de pan ("Inicio › Servicios › ...") visibles + sus datos estructurados.
  * Ayudan a orientarse y a que Google entienda la jerarquía de la web.
  * migas: [{ nombre, ruta }] — la última es la página actual.
+ * datos: false en copias puramente visuales (p. ej. la cabecera en negativo), para no repetir los datos estructurados.
  */
-export function Migas({ migas, claro = false }) {
+export function Migas({ migas, claro = false, datos = true }) {
   const todas = [{ nombre: "Inicio", ruta: "/" }, ...migas];
   return (
     <>
-      <JsonLd datos={esquemaMigas(todas)} />
+      {datos && <JsonLd datos={esquemaMigas(todas)} />}
       <nav aria-label="Migas de pan" className="text-xs">
         <ol className={`flex flex-wrap items-center gap-1.5 ${claro ? "text-white/60" : "text-pizarra"}`}>
           {todas.map((m, i) => {

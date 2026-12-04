@@ -42,7 +42,8 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0e1b2c",
+  // Igual que el fondo de la cabecera (blanco), para que la barra del navegador en móvil case con la página
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }) {

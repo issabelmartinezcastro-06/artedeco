@@ -1,4 +1,5 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Aparecer } from "@/components/animacion/Aparecer";
 import { FormularioPresupuesto } from "@/components/contacto/FormularioPresupuesto";
 import { CabeceraPagina } from "@/components/secciones/CabeceraPagina";
 import { enlaceTelefono, enlaceWhatsApp, site } from "@/config/site";
@@ -47,7 +48,8 @@ export default function Presupuesto() {
           </div>
 
           <aside className="lg:col-span-4 lg:col-start-9">
-            <div className="sobre-oscuro bg-marino-900 p-8 text-white">
+            <Aparecer retraso={0.15} className="sobre-oscuro relative overflow-hidden bg-marino-900 p-8 text-white shadow-[0_26px_40px_-14px_rgb(10_20_32/0.55)]">
+              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-dorado/70 to-transparent" />
               <h2 className="text-2xl">Contacto directo</h2>
               <ul className="mt-6 space-y-5">
                 {canales.map(({ icono: Icono, titulo, valor, href, externo }) => (
@@ -57,7 +59,10 @@ export default function Presupuesto() {
                       {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="group flex items-start gap-4"
                     >
-                      <Icono className="mt-0.5 size-5 shrink-0 text-dorado-claro" aria-hidden="true" />
+                      <Icono
+                        className="mt-0.5 size-5 shrink-0 text-dorado-claro transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-115"
+                        aria-hidden="true"
+                      />
                       <span>
                         <span className="block text-xs tracking-[0.18em] text-white/60 uppercase">{titulo}</span>
                         <span className="mt-1 block break-all group-hover:underline">{valor}</span>
@@ -77,7 +82,7 @@ export default function Presupuesto() {
                 </li>
               </ul>
               {contacto.horario && <p className="mt-8 border-t border-white/10 pt-6 text-sm text-white/70">{contacto.horario}</p>}
-            </div>
+            </Aparecer>
           </aside>
         </div>
       </section>

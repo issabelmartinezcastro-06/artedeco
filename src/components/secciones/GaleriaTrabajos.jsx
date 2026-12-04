@@ -79,7 +79,7 @@ function Tarjeta({ trabajo, alAbrir, alEnfocar }) {
         {/* La descripción completa aparece al pasar el ratón o al enfocar (en móvil se ve al ampliar) */}
         <span
           aria-hidden="true"
-          className="hidden max-h-0 overflow-hidden text-xs leading-relaxed text-white/80 opacity-0 transition-all duration-300 group-hover:mt-1.5 group-hover:max-h-24 group-hover:opacity-100 group-focus-visible:mt-1.5 group-focus-visible:max-h-24 group-focus-visible:opacity-100 sm:block"
+          className="hidden max-h-0 overflow-hidden text-xs leading-relaxed text-white/80 opacity-0 transition-[max-height,margin,opacity] duration-300 group-hover:mt-1.5 group-hover:max-h-24 group-hover:opacity-100 group-focus-visible:mt-1.5 group-focus-visible:max-h-24 group-focus-visible:opacity-100 sm:block"
         >
           {trabajo.alt}
         </span>
@@ -206,7 +206,7 @@ function Filtros({ categorias, activo, alElegir, visible }) {
         inert={!visible}
         className={cn(
           "max-w-full overflow-hidden rounded-full border border-dorado/40 bg-marino-950/95 shadow-[0_12px_32px_rgb(0_0_0_/_0.45)] sm:bg-marino-950/85 sm:backdrop-blur-md",
-          "transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none",
+          "transition-[translate,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none",
           visible ? "pointer-events-auto translate-y-0 opacity-100" : "translate-y-6 opacity-0",
         )}
       >
